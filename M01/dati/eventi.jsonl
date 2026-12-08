@@ -1,0 +1,6 @@
+{"event_id":"E01","ts":"2026-01-12T09:55:00Z","asset_id":"M01","lot_id":"L17","temp_c":66.5,"load_pct":87}
+{"event_id":"E02","ts":"2026-01-12T09:56:00Z","asset_id":"M01","lot_id":"L17","temp_c":68,"load_pct":94}
+{"event_id":"E02","ts":"2026-01-12T09:56:00Z","asset_id":"M01","lot_id":"L17","temp_c":68,"load_pct":94}
+{"event_id":"E03","ts":"2026-01-12T09:54:00Z","asset_id":"M01","lot_id":"L17","temp_c":52,"load_pct":94}
+{"event_id":"E04","ts":"2026-01-12T09:58:00Z","asset_id":"M01","lot_id":"L17","temp_c":null,"load_pct":94}
+{"event_id":"E05","ts":"2026-01-12T10:01:00Z","asset_id":"M01","lot_id":"L17","temp_c":68,"load_pct":94}

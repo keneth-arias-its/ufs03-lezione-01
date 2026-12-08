@@ -1,0 +1,7 @@
+09:54 INFO  avvio servizio M01 porta 8765
+09:55 INFO  E01 ricevuto
+09:56 INFO  E02 ricevuto
+09:57 WARN  E02 duplicato
+09:58 ERROR E04 temperatura assente
+09:59 INFO  GET /health 200
+10:00 WARN  verificare ora della misura prima di decidere
