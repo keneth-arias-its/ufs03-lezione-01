@@ -1,6 +1,6 @@
 # Il mio primo turno · Prova individuale
 
-Hai circa 25 minuti, distribuiti fra le attività. La prova è senza voto. Puoi usare questo testo oppure la [scheda PDF compilabile](Test.pdf). Lavora su una copia locale e usa i risultati che osservi.
+Hai circa 25 minuti, distribuiti tra le attività. La prova non ha voto: puoi usare questo file di testo oppure la [scheda PDF compilabile](Test.pdf). Lavora su una copia locale e annota i risultati che osservi.
 
 **Nome o codice personale** … · **Banco** … · **Data** …
 
@@ -75,4 +75,4 @@ Dopo il calcolo verifica con `python avvio.py --ora`. Che cosa puoi concludere s
 
 E05 misura ancora 68 °C alle 10:01:00 UTC. Ipotizza che M01 accetti età da 0 a 120 secondi inclusi. Useresti la misura alle 10:03:00 e alle 10:03:01? Motiva e scrivi una domanda per la prossima lezione.
 
-Conserva i risultati nella tua copia personale di [primo-turno.md](../M01/primo-turno.md), fuori dalla cartella del gruppo.
+Conserva i risultati nella tua copia personale di [primo-turno.md](../M01/primo-turno.md), fuori dalla cartella estratta (o del gruppo).

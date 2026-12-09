@@ -20,8 +20,12 @@ class Richiesta(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(dati)
 
+class ServerLocale(HTTPServer):
+    allow_reuse_address = False
+
+
 def crea(porta):
-    return HTTPServer(("127.0.0.1", porta), Richiesta)
+    return ServerLocale(("127.0.0.1", porta), Richiesta)
 
 
 if __name__ == "__main__":

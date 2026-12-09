@@ -83,7 +83,7 @@ if ($wanted.Count -gt 0) {
                 if ($PSCmdlet.ShouldProcess($package,'Installa con WinGet')) {
                     try {
                         & $winget install --id $package --exact --source winget --no-upgrade
-                        if ($LASTEXITCODE -ne 0) { Write-Warning "$package, codice WinGet $LASTEXITCODE. Verifica prima di riprovare." }
+                        if ($LASTEXITCODE -ne 0) { Write-Warning "Installazione di $package interrotta (codice WinGet $LASTEXITCODE). Verifica prima di riprovare." }
                     } catch { Write-Warning "Installazione non riuscita per $package. Chiedi al docente." }
                 }
             }

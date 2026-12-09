@@ -104,32 +104,32 @@ Se il controllo riesce
 
 - Apri Aula.html e scegli Motore M01.
 - Registra il tuo voto senza aprire il registro.
-- Cerca il file sensore_pc.py e aprilo nell'editor.
+- Cerca il file sensore_pc.py e aprilo nell’editor.
 
 Se un passaggio si blocca
 
 - Annota il comando e l’errore.
-- Avvisa il docente. Usa Inizia-qui.pdf a p. 2 con un compagno. Copri la tabella durante il voto.
+- Avvisa il docente. Se serve, usa Inizia-qui.pdf a p. 2 con un compagno, coprendo la tabella durante il voto.
 - Appena puoi, ripeti tu la prova al PC.
 
-## 11 · Che cosa succede quando apri l'editor?
+## 11 · Che cosa succede quando apri l’editor?
 
-| Componente | Che cosa fa durante l'avvio |
+| Componente | Che cosa fa durante l’avvio |
 | --- | --- |
 | Disco | Conserva il programma e i file salvati. |
 | Sistema operativo | Avvia il processo e gli assegna le risorse. |
 | RAM | Tiene a disposizione il codice e i dati in uso. |
 | CPU | Esegue le istruzioni del programma. |
 
-Se chiudi l'editor, che cosa rimane sul disco?
+Se chiudi l’editor, che cosa rimane sul disco?
 
 ## 12 · Il file e il processo
 
 Prima di avviare Python
 
-sensore_pc.py è un file sul disco. Puoi leggerne le istruzioni nell'editor anche quando il programma è fermo.
+sensore_pc.py è un file sul disco. Puoi leggerne le istruzioni nell’editor anche quando il programma è fermo.
 
-Durante l'esecuzione
+Durante l’esecuzione
 
 Python esegue le istruzioni in un processo. Windows gli assegna un numero identificativo, il PID.
 
@@ -153,7 +153,7 @@ python sensore_pc.py --id PC07
 
 Apri Aula.html e scegli Portatile
 
-Premi “Scegli il file JSONL”. Apri la registrazione in misure e annota il picco CPU prima di caricare un altro file.
+Premi “Scegli il file JSONL”. Apri la registrazione in misure e annota il picco CPU e il campione prima di caricare un altro file.
 
 Ripeti sullo stesso PC senza aprire l’editor. Confronta i due picchi, anche se sono simili.
 
@@ -186,7 +186,7 @@ Quali campi cambiano a ogni misura? Quali valori possono ripetersi?
 | avvio.py | Codice Python | Per capire cosa legge il programma. |
 | config.json | Porta e ID del motore | Per sapere dove si collega il browser. |
 | dati/eventi.jsonl | Misure del motore | Per controllare un valore ricevuto. |
-| dati/turno.log | Registro del turno | Per ricostruire un'anomalia. |
+| dati/turno.log | Registro del turno | Per ricostruire un’anomalia. |
 
 Dove cambi la porta? E le istruzioni? Cerca asset_id nei dati e un’anomalia nel log.
 
@@ -222,7 +222,7 @@ python servizio.py
 
 - Annota il PID che compare nel terminale. Identifica il processo attivo.
 - Il servizio aspetta le richieste del browser, che in questa prova è il client.
-- Apri nel browser l'indirizzo che il programma ha stampato.
+- Apri nel browser l’indirizzo che il programma ha stampato.
 
 ## 20 · Come si legge un indirizzo web?
 
@@ -231,7 +231,7 @@ python servizio.py
 | Parte | Significato nella prova |
 | --- | --- |
 | http | Il protocollo con cui il browser invia la richiesta. |
-| 127.0.0.1 | Il Laptop su cui hai aperto il browser. |
+| 127.0.0.1 | Il portatile su cui hai aperto il browser. |
 | 8765 | La porta su cui il servizio aspetta le richieste. |
 | /health | Il percorso per chiedere se il servizio è attivo. |
 
@@ -241,7 +241,7 @@ Prima richiesta
 
 `http://127.0.0.1:8765/health`
 
-Seconda richiesta, senza la lettera l di health
+Seconda richiesta, senza la lettera «l» di health
 
 `http://127.0.0.1:8765/heath`
 
@@ -322,7 +322,7 @@ python banco.py
 python -m unittest -v test_banco test_limite
 ```
 
-Compila “Dopo”. Spiega che cosa cambia e prova 31 s su 30 e 90 s su 120.
+Compila “Dopo”. Spiega che cosa cambia e prevedi gli esiti per 31 s su 30 e 90 s su 120.
 
 ## 28 · Che cosa dimostra la seconda prova?
 
@@ -389,11 +389,11 @@ Nella seconda definizione di publish_changes, quale istruzione invia i dati al b
 
 ## 34 · Il mio primo turno
 
-Consegna solo la copia personale di primo-turno.md. Salvala fuori dalla cartella del gruppo. Compila tutte e sette le voci e includi una misura del portatile.
+Consegna solo la copia personale di primo-turno.md, salvata fuori dalla cartella estratta (o del gruppo). Compila tutte e sette le voci.
 
 - Da quale cartella sei partito? Che differenza c’è fra file e processo?
-- Indica PID, porta, le due risposte e cosa è successo dopo Ctrl+C.
+- Indica PID, porta, le due risposte e che cosa è successo dopo Ctrl+C.
 - Quale test falliva? Spiega la modifica e mostra le prove prima e dopo.
-- Riporta il picco CPU e l’età della misura di M01 alle 10:00 UTC.
+- Riporta i due picchi CPU e l’età della misura di M01 alle 10:00 UTC.
 
 Quale domanda porterai al capoturno? Prima di uscire ferma il servizio.
