@@ -188,7 +188,7 @@ Quali campi cambiano a ogni misura? Quali valori possono ripetersi?
 | dati/eventi.jsonl | Misure del motore | Per controllare un valore ricevuto. |
 | dati/turno.log | Registro del turno | Per ricostruire un’anomalia. |
 
-Dove cambi la porta? E le istruzioni? Cerca asset_id nei dati e un’anomalia nel log.
+Il codice dice come fare, la configurazione dice dove, i dati sono le misure e il log racconta gli eventi. Dove cambi la porta?
 
 ## 18 · Il primo programma Python
 
@@ -220,7 +220,7 @@ Avvia il servizio una sola volta da M01. Lascia aperto il terminale.
 python servizio.py
 ```
 
-- Annota il PID che compare nel terminale. Identifica il processo attivo.
+- Annota il PID nel terminale e cercalo in Gestione attività (Ctrl+Shift+Esc → Dettagli).
 - Il servizio attende le richieste del browser, che in questa prova è il client.
 - Apri nel browser l’indirizzo che il programma ha stampato.
 
@@ -234,6 +234,8 @@ python servizio.py
 | 127.0.0.1 | Il portatile su cui hai aperto il browser. |
 | 8765 | La porta su cui il servizio attende le richieste. |
 | /health | Il percorso per chiedere se il servizio è attivo. |
+
+*Schema locale: Browser (client) — `GET /health` su `127.0.0.1:8765` → `servizio.py` (processo, PID attivo) ← legge all’avvio — `config.json` (porta 8765, su disco).*
 
 ## 21 · Che cosa cambia se manca una lettera?
 
@@ -257,7 +259,7 @@ Che cosa compare al posto della risposta che avevi ottenuto prima?
 
 Nel terminale
 
-Compare un nuovo codice HTTP? Se il servizio risponde ancora, controlla il PID e cerca un secondo terminale attivo.
+Compare un nuovo codice HTTP? In Gestione attività il PID di python.exe scompare, mentre servizio.py resta sul disco.
 
 ## 23 · Il servizio ha risposto?
 
@@ -267,7 +269,7 @@ Compare un nuovo codice HTTP? Se il servizio risponde ancora, controlla il PID e
 | /heath con servizio attivo | HTTP 404 | Controlla come hai scritto il percorso. |
 | /health dopo Ctrl+C | Nessuna risposta HTTP | Controlla il processo e la porta. |
 
-Il codice 200 dimostra che la temperatura di M01 è recente?
+Servizio attivo (HTTP 200) ≠ dato fresco: il codice 200 dimostra che la temperatura di M01 è recente?
 
 ## 24 · Una regola da tradurre in codice
 
@@ -308,7 +310,7 @@ Verifica anche che la funzione usi il parametro limite
 python -m unittest -v test_banco test_limite
 ```
 
-Cerca FAIL. Quale caso fallisce? Quali sono i due valori a confronto?
+Cerca FAIL: il rosso iniziale dimostra che il test rileva il difetto. Quale caso fallisce?
 
 ## 27 · Correggi una sola condizione
 
@@ -334,7 +336,7 @@ Compila “Dopo”. Spiega che cosa cambia e prevedi gli esiti per 31 s su 30 e 
 
 Confronta le tre colonne con un compagno.
 
-Come dimostri che la funzione rispetta anche limiti diversi da 60 secondi?
+Da rosso a verde: come dimostri che la funzione rispetta anche limiti diversi da 60 secondi?
 
 ## 29 · Quale misura resta sul display?
 
@@ -381,11 +383,15 @@ Come formuleresti il requisito per evitare ambiguità?
 
 ## 33 · Dove vanno le misure del portatile?
 
-[app/main.py su GitHub](https://github.com/keneth-arias-its/devops-intro/blob/4b26d86409c36a19ef3b65e95c6f26fec549d0cb/app/main.py#L164-L190)
+Oggi · File locale e HTTP
 
-Attività facoltativa di sola lettura. Il nostro sensore salva i dati in un file locale. Apri il codice di devops-intro senza eseguirlo.
+`sensore_pc.py` salva i campioni sul disco in `misure/*.jsonl`. Con `servizio.py` il browser invia una richiesta e attende una risposta (modello client–server HTTP).
 
-Nella seconda definizione di publish_changes, quale istruzione invia i dati al broker MQTT?
+Dalla lezione 4 · Broker MQTT
+
+Un sensore pubblica ogni nuova misura su un topic di un broker MQTT (modello publish–subscribe), senza attendere una richiesta del browser.
+
+Quando conviene attendere una richiesta (HTTP) e quando conviene pubblicare ogni nuova misura appena arriva (MQTT)?
 
 ## 34 · Il mio primo turno
 

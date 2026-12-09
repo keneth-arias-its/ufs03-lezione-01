@@ -67,6 +67,4 @@ Il primo fallimento è intenzionale: correggi un solo operatore in `banco.py`, s
 
 Salva una copia personale di **[primo-turno.md](M01/primo-turno.md)** fuori dalla cartella estratta (o dalla cartella del gruppo). Compila tutte e sette le voci con le tue osservazioni e consegna al docente soltanto quella copia. Conserva sul PC le registrazioni in `misure` e il test compilato, evitando di pubblicarli su GitHub.
 
-La lettura online della [seconda definizione di `publish_changes`](https://github.com/keneth-arias-its/devops-intro/blob/4b26d86409c36a19ef3b65e95c6f26fec549d0cb/app/main.py#L164-L190) (slide 33) è facoltativa e di sola lettura: non occorre eseguire il codice.
-
 ITS Angelo Rizzoli · AIRA · UFS 03, parte 2 · Keneth Arias · 2026–27
