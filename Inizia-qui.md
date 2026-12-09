@@ -42,13 +42,13 @@ python -m unittest -v test_banco test_limite
 
 ### Prima della consegna
 
-Calcola l’età sui primi cinque arrivi prima di usare `--ora`. Salva una copia personale di **primo-turno.md** fuori dalla cartella estratta (o del gruppo), compila tutte e sette le voci e conserva sul PC i file della cartella `misure`.
+Calcola il tempo trascorso sui primi cinque arrivi prima di usare `--ora`. Salva una copia personale di **primo-turno.md** fuori dalla cartella estratta (o del gruppo), compila tutte e sette le voci e conserva sul PC i file della cartella `misure`.
 
 # Il messaggio più recente
 
 **Copri la tabella e tutto ciò che segue.** Sono le 10:00 UTC del 12 gennaio 2026 e sul display del motore M01 leggi 68 °C. Che cosa vuoi sapere prima di decidere? Confronta la tua domanda con quella del compagno.
 
-## 1. Scopri un arrivo alla volta
+## 1. Scopri una riga alla volta
 
 Usa ogni ID una sola volta, scarta le righe prive di temperatura e ricorda che una misura precedente non sostituisce quella più recente. In **Esito** indica se accetti la riga o perché la escludi; in **Stato** scrivi l’ID che rimane sul display.
 
@@ -64,15 +64,15 @@ Usa ogni ID una sola volta, scarta le righe prive di temperatura e ricorda che u
 
 Quale ID rimane dopo i primi cinque arrivi? Calcola a mano la differenza tra l’ora del controllo e l’ora della misura, e spiega perché una riga ricevuta dopo può contenere un dato più vecchio.
 
-ID __________       Ora della misura __________       Età in secondi __________
+ID __________       Ora della misura __________       Tempo trascorso (s) __________
 
-Per questo esercizio ipotizza di poter usare una lettura di M01 da **0 a 120 secondi inclusi**. Chiederesti una nuova misura? Perché? In L2 discuterai questa regola con il capoturno.
+Per questo esercizio ipotizza una regola di freschezza per M01 da **0 a 120 secondi inclusi**. Chiederesti una nuova misura? Perché? In L2 discuterai questa regola con il capoturno.
 
 ## 3. Scambiatevi i ruoli e ricevete E05
 
 Alle 10:01 UTC arriva E05, misurato alle 10:01: la temperatura è ancora 68 °C e il carico è al 94%. Che cosa è cambiato? Ripeti il calcolo ai due orari indicati.
 
-| Ora UTC | Età in secondi | Usi la misura? Motiva la risposta. |
+| Ora UTC | Tempo trascorso (s) | Usi la misura? Motiva la risposta. |
 | --- | --- | --- |
 | 10:03:00 | ____________ | _________________________________ |
 | 10:03:01 | ____________ | _________________________________ |

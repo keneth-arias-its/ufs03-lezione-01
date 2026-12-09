@@ -10,7 +10,7 @@ Alla slide 18, in PowerShell, usa `Get-Location` e `Get-ChildItem` per verificar
 | --- | --- | --- |
 | avvio.py | Codice Python | Dove cambieresti le istruzioni? |
 | config.json | Configurazione | Quale numero cambieresti per la porta? |
-| dati/eventi.jsonl | Misure del motore | Quale motore identifica `asset_id`? |
+| dati/eventi.jsonl | Misure del motore | Quale motore è indicato in `asset_id`? |
 | dati/turno.log | Registro di esempio | Cita un’anomalia con il suo orario. |
 
 ## 2. Avvia il primo programma
@@ -22,7 +22,7 @@ python --version
 python avvio.py
 ```
 
-Il programma mostra un campione di M01 e termina. Qual è la differenza tra un file sul disco e un processo? Che cosa fanno CPU e RAM mentre il programma è attivo?
+Il programma mostra una misura di esempio di M01 e termina. Qual è la differenza tra un file sul disco e un processo? Che cosa fanno CPU e RAM mentre il programma è attivo?
 
 ## 3. Lascia il servizio in ascolto
 
@@ -40,7 +40,7 @@ Premi **Ctrl+C** nel terminale e ricarica `/health` nel browser. Ricevi ancora u
 
 # La prima modifica verificata
 
-## 4. Prevedi il risultato a file chiuso
+## 4. Prevedi il risultato prima di aprire il file
 
 Il banco accetta ritardi non negativi fino a **60 secondi inclusi**. Prima di aprire `banco.py`, scrivi `True` o `False` nella colonna **Atteso** e motiva la risposta per il caso di 60 secondi.
 
@@ -63,9 +63,9 @@ Cerca `FAIL` nell’output e annota il nome del test e il caso che fallisce. Cor
 
 Spiega perché la funzione deve usare il parametro `limite` anziché un numero fisso. Prevedi anche gli esiti per 31 secondi con limite 30 e per 90 secondi con limite 120, poi confrontali con il test aggiuntivo.
 
-## 6. Calcola l’età, poi controlla il risultato
+## 6. Calcola il tempo trascorso, poi controlla il risultato
 
-Alle 10:00 UTC considera soltanto i primi cinque arrivi della slide 29 (oppure di `Inizia-qui.pdf`, p. 2). Conta ogni ID una sola volta, scarta i dati privi di temperatura e scegli la misura valida più recente. **Calcola a mano la sua età in secondi** prima di aprire il registro.
+Alle 10:00 UTC considera soltanto i primi cinque arrivi della slide 29 (oppure di `Inizia-qui.pdf`, p. 2). Conta ogni ID una sola volta, scarta i dati privi di temperatura e scegli la misura valida più recente. **Calcola a mano il tempo trascorso in secondi** prima di aprire il registro.
 
 Chiudi e riapri il terminale in `M01`. Verifica il calcolo e riavvia il servizio senza guardare gli appunti, controlla `/health`, arresta con **Ctrl+C** e poi scambia i ruoli con il compagno. Usa i comandi qui sotto solo come riferimento.
 
@@ -74,8 +74,8 @@ python avvio.py --ora
 python servizio.py
 ```
 
-Il primo comando verifica l’età del campione d’esempio; il secondo rimette il servizio in ascolto. Per E05 ipotizza una regola distinta, da 0 a 120 secondi inclusi: che cosa cambia tra 120 e 121 secondi? In L2 concorderai la regola definitiva di M01 con il capoturno.
+Il primo comando verifica il tempo trascorso per il campione d’esempio; il secondo rimette il servizio in ascolto. Per E05 ipotizza una regola di freschezza distinta, da 0 a 120 secondi inclusi: che cosa cambia tra 120 e 121 secondi? In L2 concorderai la regola definitiva di M01 con il capoturno.
 
 ### Una sola consegna individuale, senza voto
 
-Salva una copia personale di **primo-turno.md** fuori dalla cartella estratta (o del gruppo). Compila tutte e sette le voci: cartella di avvio, differenza tra file e processo, PID e risposte HTTP, arresto, modifica e test prima/dopo, i due picchi CPU e l’età della misura, domanda per il capoturno.
+Salva una copia personale di **primo-turno.md** fuori dalla cartella estratta (o del gruppo). Compila tutte e sette le voci: cartella di avvio, differenza tra file e processo, PID e risposte HTTP, arresto, modifica e test prima/dopo, i due picchi CPU e il tempo trascorso dalla misura, domanda per il capoturno.

@@ -100,10 +100,10 @@ Riapri PowerShell e ripeti il controllo. Git servirà dalla lezione 3.
 
 ## 10 · Mentre si completa la configurazione
 
-Se il controllo riesce
+Se il controllo va a buon fine
 
 - Apri Aula.html e scegli Motore M01.
-- Registra il tuo voto senza aprire il registro.
+- Esprimi il tuo voto senza aprire il registro.
 - Cerca il file sensore_pc.py e aprilo nell’editor.
 
 Se un passaggio si blocca
@@ -183,7 +183,7 @@ Quali campi cambiano a ogni misura? Quali valori possono ripetersi?
 
 | File nella cartella M01 | Che cosa contiene | Quando aprirlo |
 | --- | --- | --- |
-| avvio.py | Codice Python | Per capire cosa legge il programma. |
+| avvio.py | Codice Python | Per capire che cosa legge il programma. |
 | config.json | Porta e ID del motore | Per sapere dove si collega il browser. |
 | dati/eventi.jsonl | Misure del motore | Per controllare un valore ricevuto. |
 | dati/turno.log | Registro del turno | Per ricostruire un’anomalia. |
@@ -208,31 +208,31 @@ Controlla che la versione sia almeno 3.11.
 python avvio.py
 ```
 
-Osserva il campione scelto per l’esempio.
+Osserva la misura di esempio.
 
 Dopo il messaggio puoi già scrivere un nuovo comando. Perché?
 
 ## 19 · Un servizio resta in ascolto
 
-Avvia una sola istanza da M01. Lascia aperto il terminale.
+Avvia il servizio una sola volta da M01. Lascia aperto il terminale.
 
 ```powershell
 python servizio.py
 ```
 
 - Annota il PID che compare nel terminale. Identifica il processo attivo.
-- Il servizio aspetta le richieste del browser, che in questa prova è il client.
+- Il servizio attende le richieste del browser, che in questa prova è il client.
 - Apri nel browser l’indirizzo che il programma ha stampato.
 
 ## 20 · Come si legge un indirizzo web?
 
 `http://127.0.0.1:8765/health`
 
-| Parte | Significato nella prova |
+| Parte | Che cosa indica nella prova |
 | --- | --- |
 | http | Il protocollo con cui il browser invia la richiesta. |
 | 127.0.0.1 | Il portatile su cui hai aperto il browser. |
-| 8765 | La porta su cui il servizio aspetta le richieste. |
+| 8765 | La porta su cui il servizio attende le richieste. |
 | /health | Il percorso per chiedere se il servizio è attivo. |
 
 ## 21 · Che cosa cambia se manca una lettera?
@@ -346,44 +346,44 @@ Come dimostri che la funzione rispetta anche limiti diversi da 60 secondi?
 | 4 | E03 | 09:54 | 52 °C |
 | 5 | E04 | 09:58 | Mancante |
 
-Alle 10:00 UTC, quale misura completa è la più recente? Calcola l’età a mano sui primi cinque arrivi, prima di aprire il registro.
+Alle 10:00 UTC, quale misura completa è la più recente? Calcola a mano il tempo trascorso sui primi cinque arrivi, prima di aprire il registro.
 
 ## 30 · Due letture a 68 °C
 
-*Alle 10:00 UTC, E02 delle 09:56 indica 68 °C e ha 240 secondi.*
+*Alle 10:00 UTC, E02 delle 09:56 indica 68 °C e risale a 240 secondi fa.*
 
-*Alle 10:01 UTC, E05 indica 68 °C e ha zero secondi.*
+*Alle 10:01 UTC, E05 indica 68 °C ed è appena arrivata (0 secondi).*
 
-E02 alle 09:56. Alle 10:00 ha 240 s.
+E02 delle 09:56: alle 10:00 sono trascorsi 240 s.
 
-E05 arriva alle 10:01 con età 0 s.
+E05 arriva alle 10:01: tempo trascorso 0 s.
 
-## 31 · Riparti da un terminale vuoto
+## 31 · Riparti da un nuovo terminale
 
 Riapri il terminale in M01. Lavora senza appunti. Il compagno osserva la sequenza, poi vi scambiate i ruoli.
 
-Verifica l’età che hai calcolato alle 10:00.
+Verifica il tempo trascorso che hai calcolato alle 10:00.
 
 Riavvia il servizio, controlla /health e fermalo.
 
-Quale programma ti ha mostrato l’età del dato? Che cosa hai verificato con il browser?
+Quale programma ti ha mostrato il tempo trascorso dalla misura? Che cosa hai verificato con il browser?
 
 ## 32 · Che cosa succede dopo 120 secondi?
 
-E05 registra 68 °C alle 10:01:00 UTC. Per M01 ipotizziamo un’età da 0 a 120 secondi inclusi. Il limite di 60 secondi vale solo per il banco.
+E05 registra 68 °C alle 10:01:00 UTC. Per la freschezza di M01 ipotizziamo un tempo trascorso da 0 a 120 secondi inclusi. Il limite di 60 secondi vale solo per il banco.
 
-| Ora del controllo | Età di E05 | Useresti la misura? |
+| Ora del controllo | Tempo trascorso da E05 | Useresti la misura? |
 | --- | --- | --- |
 | 10:03:00 | 120 secondi | Motiva la scelta. |
 | 10:03:01 | 121 secondi | Motiva la scelta. |
 
-Quale frase scriveresti nel requisito per evitare due interpretazioni?
+Come formuleresti il requisito per evitare ambiguità?
 
 ## 33 · Dove vanno le misure del portatile?
 
 [app/main.py su GitHub](https://github.com/keneth-arias-its/devops-intro/blob/4b26d86409c36a19ef3b65e95c6f26fec549d0cb/app/main.py#L164-L190)
 
-Attività facoltativa di sola lettura. Il nostro sensore salva un file locale. Apri il codice di devops-intro senza eseguirlo.
+Attività facoltativa di sola lettura. Il nostro sensore salva i dati in un file locale. Apri il codice di devops-intro senza eseguirlo.
 
 Nella seconda definizione di publish_changes, quale istruzione invia i dati al broker MQTT?
 
@@ -394,6 +394,6 @@ Consegna solo la copia personale di primo-turno.md, salvata fuori dalla cartella
 - Da quale cartella sei partito? Che differenza c’è fra file e processo?
 - Indica PID, porta, le due risposte e che cosa è successo dopo Ctrl+C.
 - Quale test falliva? Spiega la modifica e mostra le prove prima e dopo.
-- Riporta i due picchi CPU e l’età della misura di M01 alle 10:00 UTC.
+- Riporta i due picchi CPU e il tempo trascorso dalla misura di M01 alle 10:00 UTC.
 
 Quale domanda porterai al capoturno? Prima di uscire ferma il servizio.

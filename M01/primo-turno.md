@@ -24,7 +24,7 @@ Salva una copia personale di questo file fuori dalla cartella estratta (o dalla 
 
 6. **Le misure**
 
-   Indica i due picchi CPU con il relativo numero di campione (o l’ora UTC). Per M01 scrivi l’ID scelto tra i primi cinque arrivi, l’ora della misura e il calcolo dell’età alle 10:00 UTC.
+   Indica i due picchi CPU con il relativo numero di campione (o l’ora UTC). Per M01 scrivi l’ID scelto tra i primi cinque arrivi, l’ora della misura e il calcolo del tempo trascorso fino alle 10:00 UTC.
 
 7. **Domanda al capoturno**
 

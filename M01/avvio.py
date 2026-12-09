@@ -11,6 +11,6 @@ print(f"Ore 10:00 UTC | Motore {e['asset_id']} | Lotto {e['lot_id']} | Display {
 print("Mancano 5 minuti alla fine del lotto. Quale dato vorresti prima di decidere?")
 if "--ora" in sys.argv:
     adesso = datetime.fromisoformat("2026-01-12T10:00:00Z")
-    print("Campione di esempio:",e["ts"],"| Eta in secondi:",int((adesso-datetime.fromisoformat(e['ts'])).total_seconds()))
+    print("Campione di esempio:",e["ts"],"| Tempo trascorso (s):",int((adesso-datetime.fromisoformat(e['ts'])).total_seconds()))
 if "--eventi" in sys.argv:
     print(*righe, sep="\n")

@@ -27,8 +27,8 @@ Il test non ha voto: svolgilo man mano durante le attività. Per compilare il PD
 | 1–12 | Cartella di `Aula.html` | Primo voto e differenza tra file e processo |
 | 13–17 | Scheda *Portatile* | Due registrazioni sullo stesso PC (annota il primo picco CPU prima di aprire il secondo file) |
 | 18–23 | Cartella `M01` e browser | PID, porta, richieste a `/health` e `/heath` ed esito dopo **Ctrl+C** |
-| 24–28 | `M01/banco.py` | Previsione a file chiuso e risultati prima e dopo la modifica |
-| 29–34 | Scheda *Motore M01* e terminale | Età calcolata sui primi cinque arrivi, prova di riavvio e domanda al capoturno |
+| 24–28 | `M01/banco.py` | Previsione prima di aprire il file e risultati prima e dopo la modifica |
+| 29–34 | Scheda *Motore M01* e terminale | Tempo trascorso calcolato sui primi cinque arrivi, prova di riavvio e domanda al capoturno |
 
 ### Controlla la postazione
 

@@ -12,7 +12,7 @@ class Richiesta(BaseHTTPRequestHandler):
         if self.path == "/health":
             stato, corpo = 200, {"servizio": "attivo"}
         else:
-            stato, corpo = 404, {"errore": "percorso assente"}
+            stato, corpo = 404, {"errore": "percorso non trovato"}
         dati = json.dumps(corpo).encode("utf-8")
         self.send_response(stato)
         self.send_header("Content-Type", "application/json")
