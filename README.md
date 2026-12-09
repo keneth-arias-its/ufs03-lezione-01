@@ -1,7 +1,7 @@
 # UFS 03 · Lezione 01
-## Fondamenti IT e sviluppo software
+## Fondamenti IT, Edge e Cloud
 
-**Il motore M01 segna 68 °C. Ti basta questo numero per decidere?** Nelle quattro ore di laboratorio misurerai il carico del portatile, avvierai un servizio locale e correggerai un confronto in Python. Alla fine tornerai al display per motivare la tua decisione.
+**Il motore M01 segna 68 °C. Ti basta questo numero per decidere?** Nelle quattro ore di laboratorio trasformerai il portatile in un nodo Edge locale, configurerai un microservizio HTTP (principio 12-Factor), correggerai una regola di freschezza su due confini in Python e progetterai la distribuzione delle funzioni di M01 tra Campo (OT), Edge e Cloud.
 
 **[Scarica il kit per la classe · UFS03-Aula-Laptop.zip](https://github.com/keneth-arias-its/ufs03-lezione-01/releases/latest/download/UFS03-Aula-Laptop.zip)**
 
@@ -24,11 +24,11 @@ Il test non ha voto: svolgilo man mano durante le attività. Per compilare il PD
 
 | Slide | Dove lavori | Che cosa raccogli |
 | --- | --- | --- |
-| 1–12 | Cartella di `Aula.html` | Primo voto e differenza tra file e processo |
-| 13–17 | Scheda *Portatile* | Due registrazioni sullo stesso PC (annota il primo picco CPU prima di aprire il secondo file) |
-| 18–23 | Cartella `M01` e browser | PID, porta, richieste a `/health` e `/heath` ed esito dopo **Ctrl+C** |
-| 24–28 | `M01/banco.py` | Previsione prima di aprire il file e risultati prima e dopo la modifica |
-| 29–34 | Scheda *Motore M01* e terminale | Tempo trascorso calcolato sui primi cinque arrivi, prova di riavvio e domanda al capoturno |
+| 1–12 | Cartella di `Aula.html` | Primo voto, ripasso file/processo e mappa Campo (OT) · Edge · Cloud |
+| 13–17 | Scheda *Portatile* (nodo Edge) | Due registrazioni JSONL (buffer locale *store-and-forward*, annotando il primo picco CPU prima del secondo file) |
+| 18–23 | Cartella `M01` e browser | PID in Gestione attività, `/health`, `/info`, `/heath`, cambio porta `8766` in `config.json`, blocco seconda istanza e arresto con **Ctrl+C** |
+| 24–28 | `M01/banco.py` | Previsione su `-1, 59, 60, 61 s` prima di aprire il file e passaggio da rosso a verde (4/4 test) |
+| 29–34 | Scheda *Motore M01* e terminale | Tempo trascorso sui primi 5 arrivi, prova di riavvio, matrice OT · Edge · Cloud e domanda al capoturno |
 
 ### Controlla la postazione
 
@@ -46,14 +46,14 @@ Questo controllo non installa nulla. Se ti suggerisce `py -3` o `python3`, usalo
 
 Alla slide 18 entra in `M01` con `cd M01` (se vedi già `avvio.py`, sei già nella cartella giusta). Segui la [dispensa](M01/Lezione-01.md) per avviare e arrestare il servizio.
 
-Alla slide 24 prevedi gli esiti per 59, 60 e 61 secondi **prima di aprire il file**, poi esegui entrambi i comandi.
+Alla slide 24 prevedi gli esiti per `-1, 59, 60 e 61` secondi (intervallo `0..60` inclusi: `-1` indica un orologio disallineato) **prima di aprire il file**, poi esegui entrambi i comandi.
 
 ```powershell
 python banco.py
 python -m unittest -v test_banco test_limite
 ```
 
-Il primo fallimento è intenzionale: correggi un solo operatore in `banco.py`, salva e ripeti entrambe le prove. Alla fine devono passare tutti e tre i test. Il test aggiuntivo verifica anche 31 secondi con limite 30 e 90 secondi con limite 120. Lascia invariati i file di test.
+I primi tre fallimenti sono intenzionali (rosso): correggi la riga `return` in `banco.py` per controllare entrambi i confini (`0` e `limite`), salva e ripeti entrambe le prove. Alla fine devono passare tutti e quattro i test (verde). `test_limite.py` verifica anche `(31, 30)`, `(90, 120)` e `(-1, 30)`. Lascia invariati i file di test.
 
 ### Se qualcosa si blocca
 

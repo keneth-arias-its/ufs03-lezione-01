@@ -1,4 +1,4 @@
-"""Laboratorio locale L1. Nessun dato di impianti reali."""
+"""Laboratorio locale L1 (nodo Edge simulato). Nessun dato di impianti reali."""
 from http.server import BaseHTTPRequestHandler, HTTPServer
 import json
 from pathlib import Path
@@ -11,6 +11,12 @@ class Richiesta(BaseHTTPRequestHandler):
     def do_GET(self):
         if self.path == "/health":
             stato, corpo = 200, {"servizio": "attivo"}
+        elif self.path == "/info":
+            stato, corpo = 200, {
+                "stazione": self.server.stazione,
+                "porta": self.server.porta,
+                "livello": "edge-locale",
+            }
         else:
             stato, corpo = 404, {"errore": "percorso non trovato"}
         dati = json.dumps(corpo).encode("utf-8")
@@ -24,21 +30,25 @@ class ServerLocale(HTTPServer):
     allow_reuse_address = False
 
 
-def crea(porta):
-    return ServerLocale(("127.0.0.1", porta), Richiesta)
+def crea(porta, stazione="M01"):
+    server = ServerLocale(("127.0.0.1", porta), Richiesta)
+    server.porta = porta
+    server.stazione = stazione
+    return server
 
 
 if __name__ == "__main__":
     try:
         cfg = json.loads((RADICE/"config.json").read_text(encoding="utf-8-sig"))
         porta = cfg["porta"]
+        stazione = str(cfg.get("stazione", "M01"))
         if type(porta) is not int or not 1024 <= porta <= 65535:
             raise ValueError("porta intera attesa fra 1024 e 65535")
-        with crea(porta) as s:
-            print(f"PID {os.getpid()} | http://127.0.0.1:{porta}/health | Ctrl+C per terminare",flush=True)
+        with crea(porta, stazione) as s:
+            print(f"PID {os.getpid()} | http://127.0.0.1:{porta}/health | /info | Ctrl+C per terminare", flush=True)
             s.serve_forever()
     except KeyboardInterrupt:
         print("Servizio arrestato.")
     except (OSError, ValueError, KeyError, TypeError) as e:
-        print("Avvio non riuscito:",e,file=sys.stderr)
+        print("Avvio non riuscito:", e, file=sys.stderr)
         sys.exit(2)

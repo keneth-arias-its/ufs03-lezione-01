@@ -14,7 +14,7 @@ Per oggi bastano **Python 3.11 o successivo**, un browser e un editor di testo; 
 
 Se manca Python, avvisa il docente: solo se autorizzato, esegui `.\Prepara-Aula.ps1 -Installa`, poi riapri il terminale e ripeti il controllo. Se PowerShell blocca lo script `.ps1`, avvisa il docente: puoi comunque verificare `python --version` e svolgere gli esercizi Python, oppure usare il browser e la scheda su carta di p. 2 per poi recuperare la prova al PC.
 
-## 2. Confronta due registrazioni sullo stesso PC
+## 2. Il portatile come nodo Edge (due registrazioni sullo stesso PC)
 
 Sostituisci `PC07` con il tuo codice di banco. Resta nella cartella di **Aula.html** e avvia il sensore.
 
@@ -33,7 +33,7 @@ python sensore_pc.py --id PC07
 
 ## 3. Passa al progetto alla slide 18
 
-Esegui `cd M01` soltanto se non vedi già `avvio.py`. Per il servizio e i test segui **Lezione-01.pdf**. Prima di aprire `banco.py` prevedi gli esiti per 59, 60 e 61 secondi con limite 60 incluso, poi esegui il programma e i tre test.
+Esegui `cd M01` soltanto se non vedi già `avvio.py`. Per il microservizio (`/health`, `/info`, cambio porta `8766` in `config.json`) e i test segui **Lezione-01.pdf**. Prima di aprire `banco.py` prevedi gli esiti per `-1, 59, 60 e 61` secondi con intervallo `0..60` inclusi (`-1` = orologio disallineato), poi esegui il programma e i quattro test.
 
 ```text
 python banco.py
