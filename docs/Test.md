@@ -2,7 +2,7 @@
 
 Hai circa 25 minuti, distribuiti tra le attività. La prova non ha voto: puoi usare questo file di testo oppure la [scheda PDF compilabile](Test.pdf). Lavora su una copia locale e annota i risultati che osservi.
 
-**Nome o codice personale** … · **Banco** … · **Data** …
+**Nome o codice personale** … · **N. GEOP (PC01–PC29)** … · **Data** …
 
 ## 1. Nodo locale e livelli OT · Edge · Cloud · 3 minuti
 

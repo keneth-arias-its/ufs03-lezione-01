@@ -108,7 +108,7 @@ if (-not (Test-Path -LiteralPath $agent -PathType Leaf) -or -not (Test-Path -Lit
 if ($LASTEXITCODE -ne 0) { Write-Warning 'Il campione M01 non si apre. Controlla la cartella estratta.';exit 1 }
 & $pyExe -I -B $agent --verifica
 if ($LASTEXITCODE -ne 0) { Write-Warning 'Sensore non disponibile. Continua con i dati simulati in Aula.html.'; exit 2 }
-Write-Host ("Prova: {0} sensore_pc.py --id PC07  (cambia 07 con il tuo numero)" -f $tools.Python.Hint)
+Write-Host ("Prova: {0} sensore_pc.py --id PC07  (usa il tuo numero nel registro GEOP: PC01-PC29)" -f $tools.Python.Hint)
 if (-not $tools.Git) { Write-Warning 'L1 pronta, completa Git prima della L3. Verifica in una nuova finestra.';exit 2 }
 Write-Host 'Pronto per L1-L3. Se hai appena installato dei programmi, riapri il terminale.' -ForegroundColor Green
 exit 0

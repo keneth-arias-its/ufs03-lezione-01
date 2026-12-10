@@ -4,7 +4,7 @@ Estrai **UFS03-Aula-Laptop.zip** in una cartella in cui puoi salvare i file e ap
 
 ## 1. Controlla la postazione
 
-Apri PowerShell nella cartella di **Aula.html**. Usa `Get-Location` per verificare in quale cartella ti trovi e `Get-ChildItem` per elencare i file. Il comando seguente verifica i programmi installati e i contatori del PC.
+Apri PowerShell nella cartella di **Aula.html**. Usa `Get-Location` (o `pwd`) per verificare in quale cartella ti trovi e `Get-ChildItem` (o `ls`) per elencare i file. Il comando seguente verifica i programmi installati e i contatori del PC.
 
 ```text
 .\Prepara-Aula.ps1
@@ -16,7 +16,7 @@ Se manca Python, avvisa il docente: solo se autorizzato, esegui `.\Prepara-Aula.
 
 ## 2. Il portatile come nodo Edge (due registrazioni sullo stesso PC)
 
-Sostituisci `PC07` con il tuo codice di banco. Resta nella cartella di **Aula.html** e avvia il sensore.
+Sostituisci `PC07` con il tuo numero nel registro di classe GEOP (`PC01`–`PC29`). Resta nella cartella di **Aula.html** e avvia il sensore.
 
 ```text
 python sensore_pc.py --id PC07
@@ -31,7 +31,7 @@ python sensore_pc.py --id PC07
 | Con apertura | ________ % | ________________ | ________ % |
 | Senza apertura | ________ % | ________________ | ________ % |
 
-## 3. Passa al progetto alla slide 18
+## 3. Passa al progetto alla slide 22
 
 Esegui `cd M01` soltanto se non vedi già `avvio.py`. Per il microservizio (`/health`, `/info`, cambio porta `8766` in `config.json`) e i test segui **Lezione-01.pdf**. Prima di aprire `banco.py` prevedi gli esiti per `-1, 59, 60 e 61` secondi con intervallo `0..60` inclusi (`-1` = orologio disallineato), poi esegui il programma e i quattro test.
 

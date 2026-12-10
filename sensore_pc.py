@@ -78,13 +78,13 @@ def acquisisci(asset, quanti, intervallo):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--id", default="PC01", help="Codice di banco PC01-PC99, senza nomi.")
+    parser.add_argument("--id", default="PC01", help="Numero nel registro di classe GEOP (PC01-PC29), senza nomi.")
     parser.add_argument("--campioni", type=int, default=15)
     parser.add_argument("--intervallo", type=float, default=1.0, help="Secondi fra letture, da 0.5 a 10.")
     parser.add_argument("--verifica", action="store_true", help="Controlla i contatori senza creare file.")
     args = parser.parse_args()
-    if not re.fullmatch(r"PC(0[1-9]|[1-9][0-9])", args.id):
-        parser.error("Usa il codice assegnato, ad esempio PC07.")
+    if not re.fullmatch(r"PC(0[1-9]|[12][0-9])", args.id):
+        parser.error("Usa PC seguito dal tuo numero nel registro di classe GEOP (PC01-PC29), ad esempio PC07.")
     if not 1 <= args.campioni <= 360 or not 0.5 <= args.intervallo <= 10:
         parser.error("Usa 1-360 campioni e un intervallo da 0.5 a 10 s.")
     if args.verifica:

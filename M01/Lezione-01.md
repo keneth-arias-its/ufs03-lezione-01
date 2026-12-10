@@ -4,7 +4,7 @@ Estrai **UFS03-Aula-Laptop.zip** in una cartella scrivibile. Apri **Inizia-qui.p
 
 ## 1. Esplora il nodo locale (12-Factor)
 
-Alla slide 18, in PowerShell, usa `Get-Location` e `Get-ChildItem` per verificare in quale cartella ti trovi. Dalla cartella di `Aula.html` entra nel progetto con `cd M01` (se vedi già `avvio.py`, sei già nella cartella giusta). Aprila nell’editor e attiva la visualizzazione delle estensioni dei file (in Windows 11: *Esplora file → Visualizza → Mostra → Estensioni nomi file*).
+Alla slide 22, in PowerShell, usa `Get-Location` (o `pwd`) e `Get-ChildItem` (o `ls`) per verificare in quale cartella ti trovi. Dalla cartella di `Aula.html` entra nel progetto con `cd M01` (se vedi già `avvio.py`, sei già nella cartella giusta). Aprila nell’editor e attiva la visualizzazione delle estensioni dei file (in Windows 11: *Esplora file → Visualizza → Mostra → Estensioni nomi file*).
 
 | File in M01 | Ruolo | Che cosa verifichi? |
 | --- | --- | --- |
@@ -67,7 +67,7 @@ Spiega perché la funzione deve usare il parametro `limite` anziché un numero f
 
 ## 6. Tempo trascorso, riavvio e matrice OT · Edge · Cloud
 
-Alle 10:00 UTC considera i primi cinque arrivi della slide 29 (o di `Inizia-qui.pdf`, p. 2). Conta ogni ID una sola volta, scarta i dati privi di temperatura e scegli la misura valida più recente. **Calcola a mano il tempo trascorso in secondi** prima di aprire il registro.
+Alle 10:00 UTC considera i primi cinque arrivi della slide 34 (o di `Inizia-qui.pdf`, p. 2). Conta ogni ID una sola volta, scarta i dati privi di temperatura e scegli la misura valida più recente. **Calcola a mano il tempo trascorso in secondi** prima di aprire il registro.
 
 Chiudi e riapri il terminale in `M01`. Verifica il calcolo e riavvia il servizio senza appunti (`avvio.py --ora`, `servizio.py`, `/health`, `/info`, **Ctrl+C**), poi scambia i ruoli.
 

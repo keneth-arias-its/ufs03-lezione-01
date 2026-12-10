@@ -1,20 +1,18 @@
 # UFS 03 · Lezione 01
 
-Trascrizione delle 34 slide per la classe. Le tabelle seguono l’ordine delle slide e i comandi si possono copiare. [Apri le slide in PDF](Slide.pdf).
+Trascrizione delle 39 slide per la classe. Le tabelle seguono l’ordine delle slide e i comandi si possono copiare. [Apri le slide in PDF](Slide.pdf).
 
 ## 01 · DevOps, IoT e Digital Thread
 
 Keneth Arias
 
-## 02 · Durata e contenuti
+## 02 · La roadmap delle 48 ore (zero filler)
 
 48 ore in 12 lezioni
 
-- 4 ore di fondamenti IT, Edge e Cloud
-- 40 ore di progetto sul motore M01
-- 4 ore di collaudo e prova individuale
-
-Argomenti
+- 4 ore · Fondamenti IT, Edge e Cloud (starter pack)
+- 40 ore · Progetto reale sul motore M01 (let’s cook)
+- 4 ore · Collaudo finale e difesa individuale (boss fight)
 
 - Requisiti, Git e DevOps
 - IoT, telemetria e MQTT
@@ -22,256 +20,308 @@ Argomenti
 - Digital Twin e Digital Thread
 - Modelli predittivi, cloud e rilascio
 
-## 03 · Obiettivi delle 48 ore
+Argomenti
 
-- Avviare un servizio e capire perché una richiesta fallisce.
-- Correggere un errore e dimostrare la modifica con un test.
-- Ricostruire lo stato di M01 anche se arrivano messaggi fuori ordine.
-- Confrontare una previsione con la temperatura misurata.
-- Risalire da un ordine di manutenzione alla decisione e ai dati di partenza.
+## 03 · Cosa saprai fare a fine corso (no cap)
 
-## 04 · Valutazione finale
+- Lanciare un microservizio e capire al volo perché una richiesta va KO.
+- Fixare un bug nel codice e provarlo con un test verde (W garantita).
+- Tenere in piedi lo stato di M01 anche con messaggi sballati o doppi.
+- Mettere a confronto la previsione ML con la temperatura reale.
+- Ricostruire tutta la lore: dall’ordine di manutenzione fino al singolo dato.
 
-- La proposta di valutazione assegna 60 punti al progetto e 40 alla prova individuale.
-- In gruppi di 3 o 4, consegnerete il programma e le istruzioni per ripetere il collaudo.
-- Un altro gruppo proverà la vostra versione su una postazione diversa.
-- Ognuno spiegherà una propria modifica e mostrerà il test che la verifica.
-- La prima esercitazione è senza voto.
+## 04 · Voto finale (spoiler: oggi chill)
 
-## 05 · Da dove cominciamo?
+- Split chiaro: 60 punti al progetto di squadra + 40 alla prova individuale.
+- In team da 3–4 consegnate il progetto e le istruzioni per rifarlo partire.
+- Plot twist: un’altra squadra testa la vostra app su un altro PC.
+- Ognuno difende una propria modifica e fa vedere il test che la prova.
+- Oggi è senza voto: solo diagnosi per partire tutti locked in.
 
-- Estrai UFS03-Aula-Laptop.zip in una cartella in cui puoi salvare i file.
-- Apri Inizia-qui.pdf. La seconda pagina è la scheda di riserva.
-- Resta nella cartella di Aula.html per il simulatore e il sensore del portatile.
-- Alla slide 18 entra in M01. Se vedi già avvio.py, sei nella cartella giusta.
-- Segui M01/Lezione-01.pdf e salva una copia personale di primo-turno.md.
+## 05 · Setup lampo: da dove si parte?
+
+- Estrai UFS03-Aula-Laptop.zip in una cartella dove puoi scrivere (non dentro lo ZIP!).
+- Apri Inizia-qui.pdf: pag. 2 è il piano B su carta se il PC fa storie.
+- Resta nella cartella di Aula.html per usare simulatore e sensore PC.
+- Alla slide 22 si entra in M01: se vedi avvio.py, sei nel posto giusto.
+- Segui M01/Lezione-01.pdf e salva la tua copia di primo-turno.md fuori dallo ZIP.
 
 ## 06 · Fondamenti IT, Edge e Cloud
 
 Keneth Arias
 
-Oggi trasformi il portatile in un nodo Edge, configuri un servizio locale, correggi due confini in Python e progetti la mappa OT · Edge · Cloud.
+## 07 · Il caso M01: motore, UI e missione
 
-## 07 · Ti fideresti di questo display?
+Tre cose prima di iniziare
 
-*Motore M01 alle 10:00 UTC. Il display segna 68 °C al 94% di carico. Ora della misura nascosta.*
+- Motore M01: nastro trasportatore del lotto L17 (dati sintetici, zero impianti reali). Resta il progetto di tutte le 48 ore.
+- UI (Aula.html): dashboard locale nel browser con 2 tab: 01 Motore M01 (display, voto e arrivi) e 02 Portatile (CPU e RAM del tuo PC).
 
-Il turno di M01
+Obiettivo di oggi: trasforma il PC in un nodo Edge, lancia il microservizio, fixa 2 bug in Python e la mappa OT · Edge · Cloud.
 
-Alle 10:00 UTC il display segna 68 °C. Il motore lavora al 94% di carico. Il lotto L17 finisce tra cinque minuti.
+## 08 · POV: guardi questo display. Ti fidi o è sus?
 
-Prima di chiamare la manutenzione, quale informazione chiederesti?
+La lore del turno M01
 
-## 08 · Apri il terminale nella cartella giusta
+Sono le 10:00 UTC: il display spara 68 °C, carico al 94%, mancano 5 minuti a fine lotto L17.
 
-Apri la cartella che contiene Aula.html. Nella barra degli indirizzi di Esplora file scrivi powershell e premi Invio.
+Prima di fermare tutto o ignorare l’allarme, che dato ti manca per non essere cooked?
 
-```powershell
-Get-Location
-```
+## 09 · Terminale check: sei nella cartella giusta?
 
-Mostra il percorso della cartella in cui ti trovi.
+Apri la cartella con Aula.html, clicca la barra degli indirizzi in alto, scrivi powershell e premi Invio. Easy.
 
-```powershell
-Get-ChildItem
-```
+Get-Location  (o pwd)
 
-Elenca le cartelle e i file che puoi aprire da qui.
+Ti dice esattamente dove sei (zero rischi di lanciare comandi a caso).
 
-Vedi Prepara-Aula.ps1, sensore_pc.py e la cartella M01?
+Get-ChildItem  (o ls)
 
-## 09 · Quali programmi ci sono già?
+Ti mostra tutti i file e le cartelle a portata di mano.
 
-Controlla la postazione
+Se vedi Prepara-Aula.ps1, sensore_pc.py e M01 sei a posto. W!
 
-```powershell
+## 10 · PowerShell vs Bash: due shell, stessi alias
+
+| Cosa fai | PowerShell (Windows) | Bash (Linux/macOS) · alias PS |
+| --- | --- | --- |
+| Dove sono? | Get-Location | pwd   (identico in entrambe) |
+| Lista file | Get-ChildItem | ls   (identico in entrambe) |
+| Cambia cartella | Set-Location M01 | cd M01   (identico in entrambe) |
+| Leggi un file | Get-Content config.json | cat config.json   (alias comune) |
+| Pulisci / crea | Clear-Host · New-Item -Type Dir | clear · mkdir nome   (alias comuni) |
+
+PowerShell (Windows, a oggetti) vs Bash (Linux/Edge/Docker, a testo): gli alias pwd, ls, cd, cat, clear e mkdir girano su entrambe! Occhio solo ai flag (es. -la).
+
+## 11 · Vibe check della postazione: cosa c’è già?
+
+Lancia il check automatico
+
 .\Prepara-Aula.ps1
-```
 
-Servono Python 3.11 o successivo, un editor e il browser. Se il controllo propone py -3, usalo al posto di python in tutti i comandi.
+Bastano Python 3.11+, un editor e un browser. Se lo script suggerisce py -3, usa quello al posto di python ovunque.
 
-Installa i programmi mancanti solo con il permesso del docente
+Manca qualcosa? Installa solo dopo l’OK del docente
 
-```powershell
 .\Prepara-Aula.ps1 -Installa
-```
 
-Riapri PowerShell e ripeti il controllo. Git servirà dalla lezione 3.
+Chiudi e riapri PowerShell, poi rilancia il check. Git entra in scena a L3.
 
-## 10 · Mentre si completa la configurazione
+## 12 · Intanto che il setup gira...
 
-Se il controllo va a buon fine
+Tutto verde (W)
 
-- Apri Aula.html e scegli Motore M01.
-- Esprimi il tuo voto senza aprire il registro.
-- Cerca il file sensore_pc.py e aprilo nell’editor.
+- Apri Aula.html e clicca su Motore M01.
+- Vota a caldo senza spoilerarti il registro!
+- Trova sensore_pc.py e dagli un’occhiata nell’editor.
 
-Se un passaggio si blocca
+Qualcosa si inceppa? (no panic)
 
-- Annota il comando e l’errore.
-- Avvisa il docente. Se serve, usa Inizia-qui.pdf a p. 2 con un compagno, coprendo la tabella durante il voto.
-- Appena puoi, ripeti tu la prova al PC.
+- Segnati comando esatto ed errore (niente “non va”).
+- Chiama il docente. Intanto vai di piano B su Inizia-qui.pdf p. 2 in coppia (copri la tabella prima di votare!).
+- Appena il PC è pronto, fai anche tu la run dal vivo.
 
-## 11 · Dentro un nodo: file, processo e risorse
+## 13 · Ripasso lampo: cosa succede dentro un nodo?
 
-| Componente | Che cosa fa durante l’avvio |
+| Componente | Che cosa fa durante l'avvio |
 | --- | --- |
-| Disco | Conserva il programma e i file salvati. |
-| Sistema operativo | Avvia il processo e gli assegna le risorse. |
-| RAM | Tiene a disposizione il codice e i dati in uso. |
-| CPU | Esegue le istruzioni del programma. |
+| Disco | Memoria fissa: salva codice e file anche a PC spento. |
+| Sistema operativo | Il regista: lancia il processo e distribuisce CPU/RAM. |
+| RAM | Scrivania veloce: tiene solo ciò che gira adesso. |
+| CPU | Il cervello che macina le istruzioni una dopo l’altra. |
 
-Ripasso rapido: ogni processo attivo riceve un PID. Se chiudi il programma, che cosa resta sul disco?
+Speedrun check: ogni processo vivo ha un PID. Se chiudi il programma, cosa sopravvive sul disco?
 
-## 12 · Tre livelli: Campo (OT) · Edge · Cloud
+## 14 · I 3 livelli: Campo (OT) · Edge · Cloud
 
 | Livello | Tempi e vincoli | Ruolo sul sistema M01 |
 | --- | --- | --- |
-| Campo (OT) | Millisecondi · sicurezza | Sensori e protezioni a bordo macchina, mai su internet. |
-| Edge (fabbrica) | Secondi · opera offline | Filtra misure, salva buffer locale (JSONL) e decide sul turno. |
-| Cloud (remoto) | Minuti/ore · elastico | Aggrega più fabbriche, storico lungo e addestramento ML. |
+| Campo (OT) | Millisecondi · sicurezza | Sensori e blocchi d’emergenza a bordo macchina: zero internet, zero scherzi. |
+| Edge (fabbrica) | Secondi · opera offline | Filtra dati, salva buffer JSONL offline e decide sul turno in locale. |
+| Cloud (remoto) | Minuti/ore · elastico | Visione globale multi-fabbrica, archivio storico e training ML pesante. |
 
-In quale livello opera oggi il tuo portatile con `sensore_pc.py` e `servizio.py`?
+Domanda al volo (ponte Parte 1): oggi il tuo PC con sensore_pc.py e servizio.py in quale livello sta giocando?
 
-## 13 · Il portatile diventa un nodo Edge
+## 15 · JSON, JSONL e dati nei database NoSQL
 
-Nella cartella di Aula.html sostituisci PC07 con il codice del banco. Prima di iniziare chiudi l’editor.
+| Modello NoSQL | Forma del dato | Esempi e uso in fabbrica / Cloud |
+| --- | --- | --- |
+| Document (JSON) | Documenti semi-strutturati { } | MongoDB: eventi sensore, config.json, payload flessibili. |
+| Key-Value | Coppia chiave → valore | Redis: stato live del motore M01, cache velocissime. |
+| Time-Series / Colonne | Serie temporali (ts + misure) | InfluxDB / Cassandra: milioni di letture CPU e °C al sec. |
+| Grafi (Graph DB) | Nodi + relazioni | Neo4j: dipendenze impianto, filiera e Digital Thread. |
+| Blob / Non strutturati | File grezzi (img, audio, log) | Object Storage (S3/Blob): foto difetti, audio vibrazioni, Data Lake. |
 
-```powershell
+JSON = coppie {"chiave": valore} (stringhe, numeri, booleani, null, liste). JSONL = 1 JSON per riga: perfetto per stream e log su Edge senza caricare tutto in RAM!
+
+## 16 · Glow up: il tuo portatile diventa un nodo Edge
+
+Dalla cartella di Aula.html cambia PC07 col tuo numero nel registro GEOP (PC01–PC29). Prima di partire, chiudi l’editor!
+
 python sensore_pc.py --id PC07
-```
 
-- Il sensore registra 15 campioni di CPU e RAM, circa uno al secondo.
-- Dopo 5 secondi apri l’editor. Annota il numero del campione o l’ora UTC.
-- Il file JSONL in `misure` funge da buffer locale (*store-and-forward*) anche senza rete.
+- Lo script cattura 15 campioni reali di CPU e RAM (circa 1 al secondo).
+- Al 5° secondo apri l’editor e segnati il campione (o l’ora UTC) in cui l’hai aperto.
+- Il file JSONL in misure è il tuo buffer locale store-and-forward: regge anche a Wi-Fi spento.
 
-## 14 · Come si legge la registrazione?
+## 17 · Dentro sensore_pc.py: com'è fatto lo script
 
-*In Aula.html, scheda Portatile, il comando Scegli il file JSONL apre una registrazione locale.*
+| Blocco dello script | Funzioni / moduli | Cosa fa in pratica |
+| --- | --- | --- |
+| 1. Import & struct | ctypes, json, argparse | Importa solo moduli standard e mappa Memoria di Windows. |
+| 2. API Windows | apri_contatori(), tempi() | Chiama kernel32.dll (GetSystemTimes e GlobalMemoryStatusEx). |
+| 3. Calcolo metriche | carico_cpu(), carico_ram() | Trasforma i tick grezzi in CPU % e RAM % (0-100). |
+| 4. Loop campionamento | acquisisci() + yield | Dorme 1 s tra una lettura e l'altra e genera un dict UTC (Z). |
+| 5. CLI & file JSONL | main() + __main__ | Valida --id (PC01-PC29), scrive in misure/*.jsonl con flush(). |
+
+Zero librerie esterne: usa solo la standard library di Python! Se premi Ctrl+C, il blocco except KeyboardInterrupt salva comunque le righe già scritte.
+
+## 18 · Vediamo i dati nel grafico
 
 Apri Aula.html e scegli Portatile
 
-Premi “Scegli il file JSONL”. Apri la registrazione in misure e annota il picco CPU e il campione prima di caricare un altro file.
+Clicca “Scegli il file JSONL”, pesca il file in misure e segnati subito picco CPU e campione prima di sovrascriverlo.
 
-Ripeti sullo stesso PC senza aprire l’editor. Confronta i due picchi, anche se sono simili.
+Rifai la run sullo stesso PC tenendo l’editor chiuso. Confronta i due picchi: anche se sono vicini, vale oro!
 
-## 15 · Quando ha lavorato di più la CPU?
-
-*Quindici campioni di PC07. La RAM resta al 27%. La CPU parte al 5,1% e raggiunge un massimo dell’11% al campione 11.*
+## 19 · Spotta il picco della CPU
 
 15 campioni di PC07
 
-L’asse orizzontale indica il campione. In quale punto la CPU raggiunge il massimo?
+Asse X = numero campione. A colpo d’occhio, dov’è lo spike della CPU?
 
-Il picco basta per dire quale programma lo ha causato?
+Plot twist: basta quello spike per dire al 100% che è stato l’editor? (Spoiler: no cap, guarda i processi in background!)
 
-## 16 · Dentro una riga JSONL
+## 20 · Radiografia di una riga JSONL
 
-Il file JSONL contiene un evento per riga. Solo qui il testo va a capo.
+In JSONL ogni riga è un evento completo (qui è spezzata solo per farla entrare nella slide).
 
-```json
 {"asset_id":"PC07", "event_id":"4daef6413e2d-001", "ts":"2026-12-08T18:31:45.376Z", "cpu_pct":5.1, "ram_pct":27}
-```
 
-`asset_id` identifica il nodo Edge, `event_id` distingue i campioni e `ts` usa UTC (`Z`) per evitare ambiguità tra stabilimento e Cloud.
+asset_id = chi parla (nodo Edge), event_id = ID unico del campione, ts con Z = ora UTC universale (zero drammi di fuso orario col Cloud).
 
-Quali campi cambiano a ogni misura? Quali valori possono ripetersi?
+Quiz lampo: quali campi cambiano sempre a ogni riga e quali possono restare uguali?
 
-## 17 · Codice, configurazione, buffer e log
+## 21 · Anatomia di M01: ogni file al suo posto
 
 | File nella cartella M01 | Che cosa contiene | Quando aprirlo |
 | --- | --- | --- |
-| servizio.py / avvio.py | Codice Python | Logica applicativa (invariata fra gli ambienti). |
-| config.json | Porta e ID del motore | Configurazione esterna (12-Factor): cambia per ambiente. |
-| dati/eventi.jsonl | Misure del motore | Buffer locale delle misure (JSONL). |
-| dati/turno.log | Registro del turno | Flusso eventi del turno (INFO / WARN / ERROR). |
+| servizio.py / avvio.py | Codice Python | Il cervello Python: uguale sul tuo PC, su Edge o in Cloud. |
+| config.json | Porta e ID del motore | Regola 12-Factor: cambi porta/stazione qui senza toccare codice. |
+| dati/eventi.jsonl | Misure del motore | Coda/buffer locale delle letture arrivate dal campo. |
+| dati/turno.log | Registro del turno | Diario di bordo del turno: INFO, WARN e drammi ERROR. |
 
-Separazione 12-Factor: perché porta e ID stazione stanno in `config.json` e non scritti nel codice Python?
+Perché scrivere la porta fissa nel codice è un red flag gigante? Dimmi il motivo dietro config.json!
 
-## 18 · Il primo programma Python
+## 22 · Prima run in M01: si parte
 
-```powershell
 cd M01
-```
 
-Salta questo passaggio se vedi già avvio.py.
+Skippa questo comando se sei già davanti ad avvio.py.
 
-```powershell
 python --version
-```
 
-Controlla che la versione sia almeno 3.11.
+Check versione: serve almeno Python 3.11.
 
-```powershell
 python avvio.py
-```
 
-Osserva la misura di esempio.
+Guarda la schermata del motore M01 sul terminale.
 
-Dopo il messaggio puoi già scrivere un nuovo comando. Perché?
+Notice anything? Il prompt torna subito libero: perché questo processo è già finito?
 
-## 19 · Un microservizio Edge in ascolto
+## 23 · Accendiamo il microservizio Edge
 
-Avvia il servizio una sola volta da M01. Lascia aperto il terminale.
+Lancialo UNA sola volta da M01 e lascia il terminale aperto (è vivo!).
 
-```powershell
 python servizio.py
-```
 
-- Annota il PID e cercalo in Gestione attività (Ctrl+Shift+Esc → Dettagli). Prova ad avviare una seconda istanza: viene bloccata.
-- Il servizio attende le richieste del browser, che in questa prova è il client.
-- Apri nel browser `/health` (liveness probe) e `/info` (configurazione esposta).
+- Segnati il PID e cercalo in Gestione attività (Ctrl+Shift+Esc → Dettagli). Provi ad aprirne un secondo sulla 8765? Bloccato!
+- Ora il processo sta in ascolto: il tuo browser fa da client.
+- Apri /health (liveness probe) e /info (identità del nodo).
 
-## 20 · Come si legge un indirizzo web?
+## 24 · Dentro avvio.py e servizio.py: due vite diverse
 
-`http://127.0.0.1:8765/health`
+Entrambi stanno in M01, ma uno fa il suo giro ed esce subito, l'altro resta acceso ad aspettare richieste HTTP.
 
-| Parte | Che cosa indica nella prova |
+avvio.py  (16 righe · one-shot)
+
+- 1. import json, sys, Path, datetime
+- 2. Legge dati/eventi.jsonl con Path.read_text()
+- 3. Converte le prime 5 righe con json.loads()
+- 4. Trova E02 e stampa 68 C sul terminale
+- 5. Controlla i flag --ora e --eventi in sys.argv
+- 6. Termina subito: il PID sparisce.
+
+servizio.py  (54 righe · sempre vivo)
+
+- 1. Legge porta e stazione da config.json
+- 2. Classe Richiesta.do_GET(): risponde a /health (200), /info (200) o 404 in JSON
+- 3. ServerLocale(HTTPServer): allow_reuse_address = False (blocca la 2a istanza)
+- 4. s.serve_forever(): resta vivo finché non premi Ctrl+C (KeyboardInterrupt).
+
+## 25 · Decodifica l’URL: cosa c’è dietro 127.0.0.1?
+
+http://127.0.0.1:8765/health
+
+| Parte | Significato nella prova |
 | --- | --- |
-| http | Il protocollo con cui il browser invia la richiesta. |
-| 127.0.0.1 | Loopback locale: visibile solo sul tuo PC (non in LAN né Cloud). |
-| 8765 | La porta su cui il servizio attende le richieste. |
-| /health | Liveness probe (`/health`) o metadati del nodo (`/info`). |
+| http | La lingua usata dal browser (in chiaro, ok solo in locale!). |
+| 127.0.0.1 | “Casa mia” (loopback): parla solo col tuo PC, invisibile fuori. |
+| 8765 | Il citofono/porta su cui il microservizio sta ascoltando. |
+| /health | La risorsa chiesta: /health (sei vivo?) o /info (chi sei?). |
 
-*Schema locale: Browser (client) — `GET /health` su `127.0.0.1:8765` → `servizio.py` (processo, PID attivo) ← legge all’avvio — `config.json` (porta 8765, su disco).*
+- Browser (client)
+- Invia richiesta HTTP
 
-## 21 · Tre percorsi e cambio porta 12-Factor
+- GET /health →
+- 127.0.0.1:8765
 
-1. Prova `/health` (200), `/info` (200) e `/heath` (404)
+- servizio.py (processo)
+- In ascolto · PID attivo
 
-`http://127.0.0.1:8765/info` · `http://127.0.0.1:8765/heath`
+- ← legge
+- all’avvio
 
-2. Cambia porta in `config.json` (`8766`), riavvia senza toccare il codice e apri:
+- config.json
+- Porta 8765 (su disco)
 
-`http://127.0.0.1:8766/info`
+## 26 · 3 rotte HTTP + sfida porta 8766
 
-Poi ripristina `8765` in `config.json`. Ignora eventuali righe per `/favicon.ico`.
+1. Pinga /health (200), /info (200) e il typo /heath (404):
 
-## 22 · Che cosa cambia se fermi il servizio?
+http://127.0.0.1:8765/info   ·   http://127.0.0.1:8765/heath
 
-Torna nel terminale in cui hai avviato il servizio. Premi Ctrl+C e ricarica nel browser la pagina /health.
+2. Flex 12-Factor: cambia porta in 8766 in config.json (zero tocchi al Python!), riavvia e apri:
+
+http://127.0.0.1:8766/info
+
+Poi rimetti 8765 in config.json. Ignora /favicon.ico (è solo il browser che cerca l’iconcina).
+
+## 27 · Ctrl+C: cosa succede quando stacchi la spina?
+
+Torna sul terminale del servizio, schiaccia Ctrl+C e ricarica /health nel browser.
 
 Nel browser
 
-Che cosa compare al posto della risposta che avevi ottenuto prima?
+Che errore ti tira il browser ora che dall’altra parte non risponde nessuno?
 
 Nel terminale
 
-Compare un nuovo codice HTTP? In Gestione attività il PID di python.exe scompare, mentre servizio.py resta sul disco.
+Esce un 404 o proprio zero HTTP? Guarda Gestione attività: il PID sparisce, ma servizio.py sul disco resta lì chill.
 
-## 23 · Il servizio ha risposto?
+## 28 · 200 OK vs 404 vs spento (occhio al 200!)
 
 | Prova | Risultato | Prima verifica |
 | --- | --- | --- |
-| /health con servizio attivo | HTTP 200 | Leggi il contenuto della risposta. |
-| /heath con servizio attivo | HTTP 404 | Controlla come hai scritto il percorso. |
-| /health dopo Ctrl+C | Nessuna risposta HTTP | Controlla il processo e la porta. |
+| /health con servizio attivo | HTTP 200 | Vivo e vegeto: leggi il JSON. |
+| /heath con servizio attivo | HTTP 404 | Il server c’è, è la rotta sbagliata (skill issue nel typo!). |
+| /health dopo Ctrl+C | Nessuna risposta HTTP | Server spento o porta diversa: zero HTTP. |
 
-Principio SRE: liveness (HTTP 200) ≠ freschezza del dato. Il 200 garantisce che M01 sia aggiornato?
+Regola d’oro SRE: HTTP 200 (liveness) ≠ dato fresco! Il 200 da solo ti dice se M01 è aggiornato? Spoiler: no cap, NO.
 
-## 24 · Una regola Edge con due confini
+## 29 · Regola Edge: due confini da non bucare
 
-Sul nodo Edge accettiamo da 0 a 60 secondi inclusi. Un valore negativo (`-1 s`) indica un orologio disallineato (timestamp futuro) e va rifiutato.
+Accettiamo solo da 0 a 60 secondi inclusi. Un -1 s è un orologio sballato (dato dal futuro = sus) e va scartato subito.
 
 | Ritardo | Lo accetti? | Quale parte della regola usi? |
 | --- | --- | --- |
@@ -280,65 +330,56 @@ Sul nodo Edge accettiamo da 0 a 60 secondi inclusi. Un valore negativo (`-1 s`) 
 | 60 secondi | Sì oppure no? | Scrivi il motivo. |
 | 61 secondi | Sì oppure no? | Scrivi il motivo. |
 
-Compila “Atteso” a p. 2 di Lezione-01.pdf prima di aprire banco.py.
+Prima di spiare banco.py, metti le tue previsioni nella colonna “Atteso” su Lezione-01.pdf p. 2!
 
-## 25 · Come funziona entro_limite?
+## 30 · Sotto il cofano di entro_limite (trova i 2 bug!)
 
-```python
 def entro_limite(secondi, limite):
-    return secondi < limite
-```
 
-- def introduce la funzione. I parametri sono secondi e limite.
-- Il confronto < verifica se il primo numero è minore del secondo.
-- return restituisce True oppure False a chi ha chiamato la funzione.
+return secondi < limite
 
-Che cosa restituisce per `(-1, 60)` e per `(60, 60)`? Perché entrambi sono sbagliati?
+- def apre la funzione; secondi e limite sono gli input.
+- L’operatore < controlla solo se il primo numero è strettamente minore.
+- return spara indietro True o False a chi ha chiamato la funzione.
 
-## 26 · Quale test fallisce?
+POV: il sensore arriva dal futuro (-1 s) e la funzione dice True?! Perché (-1, 60) e (60, 60) sono entrambi un L?
 
-Compila “Prima” per i quattro casi (`-1, 59, 60, 61`)
+## 31 · Test in rosso: fail o salvavita?
 
-```powershell
+Lancia il banco e compila “Prima” su -1, 59, 60 e 61:
+
 python banco.py
-```
 
-Verifica anche che la funzione usi il parametro limite
+Lancia i test automatici (anche sul parametro limite):
 
-```powershell
 python -m unittest -v test_banco test_limite
-```
 
-Cerca FAIL (3 fallimenti su 4 test): il rosso dimostra che i test rilevano entrambi i difetti.
+3 FAIL su 4! Qui il rosso è un W: ti ha sgamato subito entrambi i bug prima di andare in produzione.
 
-## 27 · Correggi entrambi i confini
+## 32 · Let him cook: fixa banco.py
 
-Aggiorna la riga `return` in `banco.py` per verificare sia il limite inferiore (`0`) sia `limite`. Lascia invariati i file di test e ripeti i comandi.
+Sistema la sola riga return in banco.py (sia 0 sia limite). Non toccare i test (barare sui test = red flag totale) e rilancia:
 
-```powershell
 python banco.py
-```
 
-```powershell
 python -m unittest -v test_banco test_limite
-```
 
-Compila “Dopo”. Prevedi anche `(31, 30)`, `(90, 120)` e `(-1, 30)` verificati da `test_limite.py`.
+Compila “Dopo” e prevedi al volo (31, 30), (90, 120) e (-1, 30) di test_limite.py!
 
-## 28 · Che cosa dimostra la seconda prova?
+## 33 · Da rosso a verde: 4/4 test OK (clean W!)
 
 | Ritardo | Atteso | Prima della modifica | Dopo la modifica |
 | --- | --- | --- | --- |
-| -1 s | … | … | … |
-| 59 s | … | … | … |
-| 60 s | … | … | … |
-| 61 s | … | … | … |
+| -1 s | False | True | … |
+| 59 s | True | True | … |
+| 60 s | True | False | … |
+| 61 s | False | False | … |
 
-Confronta le tre colonne con un compagno.
+return ________________________
 
-Da rosso a verde: come dimostri che la regola rispetta entrambi i confini per qualsiasi limite?
+Glow up completato: 4/4 verdi! (31/30 → False, 90/120 → True, -1/30 → False). Chi hardcoda 60 resta cooked.
 
-## 29 · Quale misura resta sul display?
+## 34 · Indagine sul flusso M01: cosa resta sul display?
 
 | Ordine di arrivo | ID evento | Ora della misura (UTC) | Temperatura |
 | --- | --- | --- | --- |
@@ -348,56 +389,52 @@ Da rosso a verde: come dimostri che la regola rispetta entrambi i confini per qu
 | 4 | E03 | 09:54 | 52 °C |
 | 5 | E04 | 09:58 | Mancante |
 
-Alle 10:00 UTC, quale misura completa è la più recente? Calcola a mano il tempo trascorso sui primi cinque arrivi, prima di aprire il registro.
+Alle 10:00 UTC tra duplicati, ritardi e buchi, quale lettura vince? Calcola a mano il tempo trascorso prima di aprire lo spoiler!
 
-## 30 · Due letture a 68 °C
+## 35 · Stessi 68 °C, due storie completamente diverse
 
-*Alle 10:00 UTC, E02 delle 09:56 indica 68 °C e risale a 240 secondi fa.*
+E02 (09:56): alle 10:00 ha già 240 s (stantio = L).
 
-*Alle 10:01 UTC, E05 indica 68 °C ed è appena arrivata (0 secondi).*
+E05 (10:01): appena arrivato, 0 s (fresco = W).
 
-E02 delle 09:56: alle 10:00 sono trascorsi 240 s.
+## 36 · Boss check senza appunti: riparti da zero
 
-E05 arriva alle 10:01: tempo trascorso 0 s.
+Chiudi tutto, riapri un terminale nuovo in M01 e rifai il giro senza sbirciare. Il compagno fa da giudice, poi cambio ruolo!
 
-## 31 · Riparti da un nuovo terminale
+Conferma col terminale il tempo trascorso delle 10:00.
 
-Riapri il terminale in M01. Lavora senza appunti. Il compagno osserva la sequenza, poi vi scambiate i ruoli.
+Riaccendi il servizio, testa /health e /info, poi Ctrl+C pulito.
 
-Verifica il tempo trascorso che hai calcolato alle 10:00.
+Quick recap: quale script ti ha dato il tempo trascorso e cosa hai controllato davvero dal browser?
 
-Riavvia il servizio, controlla `/health` e `/info`, poi fermalo.
+## 37 · Limite 120 s: 1 secondo cambia tutto
 
-Quale programma ti ha mostrato il tempo trascorso dalla misura? Che cosa hai verificato con il browser?
-
-## 32 · Che cosa succede dopo 120 secondi?
-
-E05 registra 68 °C alle 10:01:00 UTC. Per la freschezza di M01 ipotizziamo un tempo trascorso da 0 a 120 secondi inclusi. Il limite di 60 secondi vale solo per il banco.
+E05 misura 68 °C alle 10:01:00 UTC. Ipotizziamo per M01 una freschezza da 0 a 120 s inclusi (i 60 s erano solo per il banco di prova).
 
 | Ora del controllo | Tempo trascorso da E05 | Useresti la misura? |
 | --- | --- | --- |
 | 10:03:00 | 120 secondi | Motiva la scelta. |
 | 10:03:01 | 121 secondi | Motiva la scelta. |
 
-Come formuleresti il requisito per evitare ambiguità?
+Come scriveresti la regola per non lasciare zero zone grigie al team? (Spoiler: ci lavoriamo in L2!)
 
-## 33 · Dove gira cosa? Campo (OT) · Edge · Cloud
+## 38 · Final boss: dove gira cosa? OT · Edge · Cloud
 
 | Livello | Funzioni di M01 | Protocollo e motivazione |
 | --- | --- | --- |
-| Campo (OT) | Arresto emergenza (ms), sensori | Bus di campo / PLC: sicurezza fisica, zero rete esterna. |
-| Edge (fabbrica) | Freschezza, `/health`, `/info`, JSONL | HTTP locale per API/probe; continua anche senza internet. |
-| Cloud (remoto) | Dashboard 50 motori, training ML | MQTT (publish–subscribe, da L4) per inviare flussi da Edge. |
+| Campo (OT) | Arresto emergenza (ms), sensori | Bus di campo / PLC: sicurezza fisica, zero internet. |
+| Edge (fabbrica) | Freschezza, /health, /info, JSONL | HTTP locale (/health, /info): lavora offline. |
+| Cloud (remoto) | Dashboard 50 motori, training ML | MQTT (pub/sub, da L4) per flussi da Edge. |
 
-Dove eseguiresti l’inferenza ML in turno (Edge o Cloud)? Motiva su latenza, offline e costi.
+Hot take: l’inferenza ML in turno sta su Edge o in Cloud? Motiva su latenza, offline e costi!
 
-## 34 · Il mio primo turno
+## 39 · GG! Consegna finale del tuo primo turno
 
-Consegna solo la copia personale di primo-turno.md, salvata fuori dalla cartella estratta (o del gruppo). Compila tutte e sette le voci.
+Salva la tua copia personale di primo-turno.md fuori dallo ZIP (tutte e 7 le voci compilate, zero copiaincolla alla cieca).
 
 - Cartella di avvio, differenza fra file e processo e ruolo del nodo Edge.
-- PID, risposte di `/health`, `/info`, `/heath`, prova porta `8766` e arresto con Ctrl+C.
-- Test falliti, correzione sui due confini (`-1..60`) e passaggio da rosso a verde (4/4).
+- PID, risposte di /health, /info, /heath, prova porta 8766 e arresto con Ctrl+C.
+- Test falliti, correzione sui due confini (-1..60) e passaggio da rosso a verde (4/4).
 - I due picchi CPU, tempo trascorso di M01 alle 10:00 e scelta motivata OT · Edge · Cloud.
 
-Quale domanda porterai al capoturno? Prima di uscire ferma il servizio.
+Scrivi la domanda killer per il capoturno di L2, e prima di uscire fai Ctrl+C sul servizio!
