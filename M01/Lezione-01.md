@@ -67,7 +67,7 @@ Spiega perché la funzione deve usare il parametro `limite` anziché un numero f
 
 ## 6. Tempo trascorso, riavvio e matrice OT · Edge · Cloud
 
-Alle 10:00 UTC considera i primi cinque arrivi della slide 34 (o di `Inizia-qui.pdf`, p. 2). Conta ogni ID una sola volta, scarta i dati privi di temperatura e scegli la misura valida più recente. **Calcola a mano il tempo trascorso in secondi** prima di aprire il registro.
+Alle 10:00 UTC considera i primi cinque arrivi della slide 35 (o di `Inizia-qui.pdf`, p. 2). Conta ogni ID una sola volta, scarta i dati privi di temperatura e scegli la misura valida più recente. **Calcola a mano il tempo trascorso in secondi** prima di aprire il registro.
 
 Chiudi e riapri il terminale in `M01`. Verifica il calcolo e riavvia il servizio senza appunti (`avvio.py --ora`, `servizio.py`, `/health`, `/info`, **Ctrl+C**), poi scambia i ruoli.
 

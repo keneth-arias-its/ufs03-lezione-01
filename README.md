@@ -5,7 +5,7 @@
 
 **[Scarica il kit per la classe · UFS03-Aula-Laptop.zip](https://github.com/keneth-arias-its/ufs03-lezione-01/releases/latest/download/UFS03-Aula-Laptop.zip)**
 
-Estrai l’intero archivio ZIP in una cartella in cui puoi salvare i file. Apri **[Inizia-qui.pdf](Inizia-qui.pdf)** e poi fai doppio clic su **Aula.html** nella cartella estratta. Nella scheda *Motore M01* scegli quale informazione chiederesti al capoturno, tenendo nascosti gli arrivi fino alla slide 34.
+Estrai l’intero archivio ZIP in una cartella in cui puoi salvare i file. Apri **[Inizia-qui.pdf](Inizia-qui.pdf)** e poi fai doppio clic su **Aula.html** nella cartella estratta. Nella scheda *Motore M01* scegli quale informazione chiederesti al capoturno, tenendo nascosti gli arrivi fino alla slide 35.
 
 Ti servono **Windows, PowerShell, Python 3.11 o successivo, un browser e un editor di testo**. Per la prima lezione, una volta scaricato il kit, puoi lavorare completamente offline, senza account, Git, Docker né pacchetti Python aggiuntivi.
 
@@ -14,7 +14,7 @@ Ti servono **Windows, PowerShell, Python 3.11 o successivo, un browser e un edit
 | Per fare cosa | PDF | Versione testuale |
 | --- | --- | --- |
 | Iniziare e registrare CPU e RAM | [Guida e attività su carta](Inizia-qui.pdf) | [Inizia qui](Inizia-qui.md) |
-| Seguire la lezione | [39 slide](docs/Slide.pdf) | [Testo, tabelle e descrizioni](docs/Slide.md) |
+| Seguire la lezione | [41 slide](docs/Slide.pdf) | [Testo, tabelle e descrizioni](docs/Slide.md) |
 | Eseguire i sei passaggi | [Dispensa](M01/Lezione-01.pdf) | [Dispensa con comandi copiabili](M01/Lezione-01.md) |
 | Verificare che cosa sai fare | [Test compilabile, 8 quesiti](docs/Test.pdf) | [Test in testo semplice](docs/Test.md) |
 
@@ -26,9 +26,9 @@ Il test non ha voto: svolgilo man mano durante le attività. Per compilare il PD
 | --- | --- | --- |
 | 1–15 | Cartella di `Aula.html` | Presentazione M01/UI, primo voto, PowerShell vs Bash (`pwd`/`ls`), file/processo, mappa OT · Edge · Cloud e JSON/NoSQL |
 | 16–21 | Scheda *Portatile* (nodo Edge) | Due registrazioni JSONL con il tuo numero GEOP (`PC01`–`PC29`, buffer locale *store-and-forward*) e anatomia `sensore_pc.py` |
-| 22–28 | Cartella `M01` e browser | `avvio.py`, `servizio.py`, anatomia script, PID in Gestione attività, `/health`, `/info`, `/heath`, porta `8766` in `config.json`, doppia istanza e **Ctrl+C** |
-| 29–33 | `M01/banco.py` | Previsione su `-1, 59, 60, 61 s` prima di aprire il file e passaggio da rosso a verde (4/4 test) |
-| 34–39 | Scheda *Motore M01* e terminale | Tempo trascorso sui primi 5 arrivi, prova di riavvio, matrice OT · Edge · Cloud e domanda al capoturno |
+| 22–29 | Cartella `M01` e browser | `avvio.py` (slide 22–23), `servizio.py` (slide 24–25), PID in Gestione attività, `/health`, `/info`, `/heath`, porta `8766` in `config.json`, doppia istanza e **Ctrl+C** |
+| 30–34 | `M01/banco.py` | Previsione su `-1, 59, 60, 61 s` prima di aprire il file e passaggio da rosso a verde (4/4 test) |
+| 35–41 | Scheda *Motore M01* e terminale | Tempo trascorso sui primi 5 arrivi, prova di riavvio, matrice OT · Edge · Cloud, consegna e recap L1 |
 
 ### Controlla la postazione
 
@@ -46,7 +46,7 @@ Questo controllo non installa nulla. Se ti suggerisce `py -3` o `python3`, usalo
 
 Alla slide 22 entra in `M01` con `cd M01` (se vedi già `avvio.py`, sei già nella cartella giusta). Segui la [dispensa](M01/Lezione-01.md) per avviare e arrestare il servizio.
 
-Alla slide 29 prevedi gli esiti per `-1, 59, 60 e 61` secondi (intervallo `0..60` inclusi: `-1` indica un orologio disallineato) **prima di aprire il file**, poi esegui entrambi i comandi.
+Alla slide 30 prevedi gli esiti per `-1, 59, 60 e 61` secondi (intervallo `0..60` inclusi: `-1` indica un orologio disallineato) **prima di aprire il file**, poi esegui entrambi i comandi.
 
 ```powershell
 python banco.py

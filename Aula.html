@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="favicon.ico">
 <title>M01 · Banco di telemetria | ITS Angelo Rizzoli</title>
 <style>
 :root{--ink:#102c40;--teal:#08685e;--line:#d6e0e4;--light:#eff4f5;--grey:#486271;--orange:#a04212;--white:#fff}
@@ -45,7 +46,7 @@ footer{padding-top:20px;padding-bottom:24px;color:var(--grey);font-size:13px}.hi
 <div class="row info"><div><small>Carico</small><strong>94%</strong></div><div><small>Ora di misura</small><strong id="sampleAt">Nascosta</strong></div><div><small>Tempo trascorso</small><strong id="age">Da verificare</strong></div></div>
 </article>
 <article class="box">
-<div id="start"><div class="kicker">Prima di aprire il registro</div><div class="question">Quale informazione chiederesti per prima?</div><p>Scegli con un compagno e spiegate perché quel dato potrebbe cambiare la decisione. Alla slide 34 calcolate a mano quanto tempo è trascorso dalla misura prima di aprire il registro.</p><div class="actions" id="vote"><button class="ghost" aria-pressed="false">Ora di misura</button><button class="ghost" aria-pressed="false">Carico previsto</button><button class="ghost" aria-pressed="false">Ultima ispezione</button></div><div class="actions"><button id="reveal">Mostra i primi 5 arrivi</button></div></div>
+<div id="start"><div class="kicker">Prima di aprire il registro</div><div class="question">Quale informazione chiederesti per prima?</div><p>Scegli con un compagno e spiegate perché quel dato potrebbe cambiare la decisione. Alla slide 35 calcolate a mano quanto tempo è trascorso dalla misura prima di aprire il registro.</p><div class="actions" id="vote"><button class="ghost" aria-pressed="false">Ora di misura</button><button class="ghost" aria-pressed="false">Carico previsto</button><button class="ghost" aria-pressed="false">Ultima ispezione</button></div><div class="actions"><button id="reveal">Mostra i primi 5 arrivi</button></div></div>
 <div id="step" hidden><div class="kicker">Ipotesi di freschezza per L2 &nbsp; / &nbsp; Fino a 120 secondi inclusi</div><div id="state" class="note" role="status"></div><div class="actions"><button id="next">Ricevi E05 alle 10:01</button></div><div class="actions" id="timing" hidden><button class="ghost" id="plus120">Dopo 120 s</button><button class="ghost" id="plus121">Dopo 121 s</button><button class="ghost" id="fresh">Appena arrivata (0 s)</button></div><button id="reset" class="minor sp">Ricomincia il turno</button></div>
 </article>
 </div>

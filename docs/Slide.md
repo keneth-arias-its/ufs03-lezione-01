@@ -1,6 +1,6 @@
 # UFS 03 · Lezione 01
 
-Trascrizione delle 39 slide per la classe. Le tabelle seguono l’ordine delle slide e i comandi si possono copiare. [Apri le slide in PDF](Slide.pdf).
+Trascrizione delle 41 slide per la classe. Le tabelle seguono l’ordine delle slide e i comandi si possono copiare. [Apri le slide in PDF](Slide.pdf).
 
 ## 01 · DevOps, IoT e Digital Thread
 
@@ -229,7 +229,18 @@ Guarda la schermata del motore M01 sul terminale.
 
 Notice anything? Il prompt torna subito libero: perché questo processo è già finito?
 
-## 23 · Accendiamo il microservizio Edge
+## 23 · Dentro avvio.py: 16 righe one-shot
+
+| Blocco di avvio.py | Codice chiave | Cosa fa in pratica |
+| --- | --- | --- |
+| 1. Import & percorso | Path(__file__).parent / 'dati' | Trova dati/eventi.jsonl vicino allo script, ovunque lo sposti. |
+| 2. Lettura JSONL | read_text().splitlines() + json.loads | Legge le prime 5 righe e trasforma ogni riga JSON in dict Python. |
+| 3. Filtro & stampa | next(... if event_id == 'E02') | Pesca il campione E02 e stampa 68 °C sul display del terminale. |
+| 4. Flag da CLI | if '--ora' in sys.argv | Con --ora calcola i 240 s trascorsi; con --eventi stampa tutte le righe. |
+
+Script CLI lampo: legge il file, stampa il risultato ed esce subito (il PID sparisce e il prompt torna libero)!
+
+## 24 · Accendiamo il microservizio Edge
 
 Lancialo UNA sola volta da M01 e lascia il terminale aperto (è vivo!).
 
@@ -239,27 +250,19 @@ python servizio.py
 - Ora il processo sta in ascolto: il tuo browser fa da client.
 - Apri /health (liveness probe) e /info (identità del nodo).
 
-## 24 · Dentro avvio.py e servizio.py: due vite diverse
+## 25 · Dentro servizio.py: com'è fatto il microservizio
 
-Entrambi stanno in M01, ma uno fa il suo giro ed esce subito, l'altro resta acceso ad aspettare richieste HTTP.
+| Blocco di servizio.py | Codice chiave | Cosa fa in pratica |
+| --- | --- | --- |
+| 1. Config 12-Factor | config.json -> porta, stazione | Legge porta (1024-65535) e ID motore da file esterno. |
+| 2. Rotte HTTP | Richiesta.do_GET() | Risponde 200 JSON su /health e /info, 200 icona su /favicon.ico, 404 sul resto. |
+| 3. Blocco doppia istanza | allow_reuse_address = False | Su ServerLocale(HTTPServer) impedisce 2 processi sulla stessa porta. |
+| 4. Loop infinito | s.serve_forever() | Resta vivo su 127.0.0.1 e stampa il PID finché non premi Ctrl+C. |
+| 5. Uscita pulita | except KeyboardInterrupt | Cattura Ctrl+C, chiude il socket e rilascia la porta (exit 2 su errore). |
 
-avvio.py  (16 righe · one-shot)
+54 righe di Python puro (standard library http.server): resta sempre acceso in ascolto finché non gli mandi Ctrl+C!
 
-- 1. import json, sys, Path, datetime
-- 2. Legge dati/eventi.jsonl con Path.read_text()
-- 3. Converte le prime 5 righe con json.loads()
-- 4. Trova E02 e stampa 68 C sul terminale
-- 5. Controlla i flag --ora e --eventi in sys.argv
-- 6. Termina subito: il PID sparisce.
-
-servizio.py  (54 righe · sempre vivo)
-
-- 1. Legge porta e stazione da config.json
-- 2. Classe Richiesta.do_GET(): risponde a /health (200), /info (200) o 404 in JSON
-- 3. ServerLocale(HTTPServer): allow_reuse_address = False (blocca la 2a istanza)
-- 4. s.serve_forever(): resta vivo finché non premi Ctrl+C (KeyboardInterrupt).
-
-## 25 · Decodifica l’URL: cosa c’è dietro 127.0.0.1?
+## 26 · Decodifica l’URL: cosa c’è dietro 127.0.0.1?
 
 http://127.0.0.1:8765/health
 
@@ -285,7 +288,7 @@ http://127.0.0.1:8765/health
 - config.json
 - Porta 8765 (su disco)
 
-## 26 · 3 rotte HTTP + sfida porta 8766
+## 27 · 3 rotte HTTP + sfida porta 8766
 
 1. Pinga /health (200), /info (200) e il typo /heath (404):
 
@@ -295,9 +298,9 @@ http://127.0.0.1:8765/info   ·   http://127.0.0.1:8765/heath
 
 http://127.0.0.1:8766/info
 
-Poi rimetti 8765 in config.json. Ignora /favicon.ico (è solo il browser che cerca l’iconcina).
+Poi rimetti 8765 in config.json. Bonus: anche /favicon.ico ora risponde 200 con l'icona M01!
 
-## 27 · Ctrl+C: cosa succede quando stacchi la spina?
+## 28 · Ctrl+C: cosa succede quando stacchi la spina?
 
 Torna sul terminale del servizio, schiaccia Ctrl+C e ricarica /health nel browser.
 
@@ -309,7 +312,7 @@ Nel terminale
 
 Esce un 404 o proprio zero HTTP? Guarda Gestione attività: il PID sparisce, ma servizio.py sul disco resta lì chill.
 
-## 28 · 200 OK vs 404 vs spento (occhio al 200!)
+## 29 · 200 OK vs 404 vs spento (occhio al 200!)
 
 | Prova | Risultato | Prima verifica |
 | --- | --- | --- |
@@ -319,7 +322,7 @@ Esce un 404 o proprio zero HTTP? Guarda Gestione attività: il PID sparisce, ma 
 
 Regola d’oro SRE: HTTP 200 (liveness) ≠ dato fresco! Il 200 da solo ti dice se M01 è aggiornato? Spoiler: no cap, NO.
 
-## 29 · Regola Edge: due confini da non bucare
+## 30 · Regola Edge: due confini da non bucare
 
 Accettiamo solo da 0 a 60 secondi inclusi. Un -1 s è un orologio sballato (dato dal futuro = sus) e va scartato subito.
 
@@ -332,7 +335,7 @@ Accettiamo solo da 0 a 60 secondi inclusi. Un -1 s è un orologio sballato (dato
 
 Prima di spiare banco.py, metti le tue previsioni nella colonna “Atteso” su Lezione-01.pdf p. 2!
 
-## 30 · Sotto il cofano di entro_limite (trova i 2 bug!)
+## 31 · Sotto il cofano di entro_limite (trova i 2 bug!)
 
 def entro_limite(secondi, limite):
 
@@ -344,7 +347,7 @@ return secondi < limite
 
 POV: il sensore arriva dal futuro (-1 s) e la funzione dice True?! Perché (-1, 60) e (60, 60) sono entrambi un L?
 
-## 31 · Test in rosso: fail o salvavita?
+## 32 · Test in rosso: fail o salvavita?
 
 Lancia il banco e compila “Prima” su -1, 59, 60 e 61:
 
@@ -356,7 +359,7 @@ python -m unittest -v test_banco test_limite
 
 3 FAIL su 4! Qui il rosso è un W: ti ha sgamato subito entrambi i bug prima di andare in produzione.
 
-## 32 · Let him cook: fixa banco.py
+## 33 · Let him cook: fixa banco.py
 
 Sistema la sola riga return in banco.py (sia 0 sia limite). Non toccare i test (barare sui test = red flag totale) e rilancia:
 
@@ -366,7 +369,7 @@ python -m unittest -v test_banco test_limite
 
 Compila “Dopo” e prevedi al volo (31, 30), (90, 120) e (-1, 30) di test_limite.py!
 
-## 33 · Da rosso a verde: 4/4 test OK (clean W!)
+## 34 · Da rosso a verde: 4/4 test OK (clean W!)
 
 | Ritardo | Atteso | Prima della modifica | Dopo la modifica |
 | --- | --- | --- | --- |
@@ -379,7 +382,7 @@ return ________________________
 
 Glow up completato: 4/4 verdi! (31/30 → False, 90/120 → True, -1/30 → False). Chi hardcoda 60 resta cooked.
 
-## 34 · Indagine sul flusso M01: cosa resta sul display?
+## 35 · Indagine sul flusso M01: cosa resta sul display?
 
 | Ordine di arrivo | ID evento | Ora della misura (UTC) | Temperatura |
 | --- | --- | --- | --- |
@@ -391,13 +394,13 @@ Glow up completato: 4/4 verdi! (31/30 → False, 90/120 → True, -1/30 → Fals
 
 Alle 10:00 UTC tra duplicati, ritardi e buchi, quale lettura vince? Calcola a mano il tempo trascorso prima di aprire lo spoiler!
 
-## 35 · Stessi 68 °C, due storie completamente diverse
+## 36 · Stessi 68 °C, due storie completamente diverse
 
 E02 (09:56): alle 10:00 ha già 240 s (stantio = L).
 
 E05 (10:01): appena arrivato, 0 s (fresco = W).
 
-## 36 · Boss check senza appunti: riparti da zero
+## 37 · Boss check senza appunti: riparti da zero
 
 Chiudi tutto, riapri un terminale nuovo in M01 e rifai il giro senza sbirciare. Il compagno fa da giudice, poi cambio ruolo!
 
@@ -407,7 +410,7 @@ Riaccendi il servizio, testa /health e /info, poi Ctrl+C pulito.
 
 Quick recap: quale script ti ha dato il tempo trascorso e cosa hai controllato davvero dal browser?
 
-## 37 · Limite 120 s: 1 secondo cambia tutto
+## 38 · Limite 120 s: 1 secondo cambia tutto
 
 E05 misura 68 °C alle 10:01:00 UTC. Ipotizziamo per M01 una freschezza da 0 a 120 s inclusi (i 60 s erano solo per il banco di prova).
 
@@ -418,7 +421,7 @@ E05 misura 68 °C alle 10:01:00 UTC. Ipotizziamo per M01 una freschezza da 0 a 1
 
 Come scriveresti la regola per non lasciare zero zone grigie al team? (Spoiler: ci lavoriamo in L2!)
 
-## 38 · Final boss: dove gira cosa? OT · Edge · Cloud
+## 39 · Final boss: dove gira cosa? OT · Edge · Cloud
 
 | Livello | Funzioni di M01 | Protocollo e motivazione |
 | --- | --- | --- |
@@ -428,7 +431,7 @@ Come scriveresti la regola per non lasciare zero zone grigie al team? (Spoiler: 
 
 Hot take: l’inferenza ML in turno sta su Edge o in Cloud? Motiva su latenza, offline e costi!
 
-## 39 · GG! Consegna finale del tuo primo turno
+## 40 · GG! Consegna finale del tuo primo turno
 
 Salva la tua copia personale di primo-turno.md fuori dallo ZIP (tutte e 7 le voci compilate, zero copiaincolla alla cieca).
 
@@ -438,3 +441,13 @@ Salva la tua copia personale di primo-turno.md fuori dallo ZIP (tutte e 7 le voc
 - I due picchi CPU, tempo trascorso di M01 alle 10:00 e scelta motivata OT · Edge · Cloud.
 
 Scrivi la domanda killer per il capoturno di L2, e prima di uscire fai Ctrl+C sul servizio!
+
+## 41 · Recap L1: fatto oggi, nuovi temi e next step
+
+| Fase | Cosa porti a casa oggi | Ponte verso il seguito |
+| --- | --- | --- |
+| Fatto in lab | PC come nodo Edge (sensore_pc.py), microservizio M01 (/health, /info, porta 8766), fix 2 confini in banco.py (4/4 test verdi). | Hai già toccato file, PID, API HTTP, 12-Factor e test automatici. |
+| Nuovi temi | PowerShell vs Bash (pwd/ls), JSON/JSONL e NoSQL, anatomia Python (one-shot vs server), liveness ≠ freschezza, clock skew (-1 s). | Tutta la teoria di UFS03-Parte1 (IIoT, Big Data, Cloud) vista nel codice. |
+| Prossimi step | L2: intervista al capoturno e requisiti R01–R03. Poi Git (L3), broker MQTT (L4), Docker/CI (L5), Digital Twin/Thread (L6–L7), ML (L8–L9). | Conserva primo-turno.md e la domanda killer per aprire la Lezione 2! |
+
+GG su tutta la linea! Oggi hai acceso il tuo primo nodo Edge: dalla Lezione 2 si costruisce il prototipo M01 completo.

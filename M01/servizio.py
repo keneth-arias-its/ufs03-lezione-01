@@ -9,6 +9,19 @@ RADICE = Path(__file__).resolve().parent
 
 class Richiesta(BaseHTTPRequestHandler):
     def do_GET(self):
+        if self.path == "/favicon.ico":
+            ico = RADICE.parent / "favicon.ico"
+            if ico.is_file():
+                dati = ico.read_bytes()
+                self.send_response(200)
+                self.send_header("Content-Type", "image/x-icon")
+                self.send_header("Content-Length", str(len(dati)))
+                self.end_headers()
+                self.wfile.write(dati)
+                return
+            self.send_response(204)
+            self.end_headers()
+            return
         if self.path == "/health":
             stato, corpo = 200, {"servizio": "attivo"}
         elif self.path == "/info":
