@@ -42,7 +42,7 @@ python -m unittest -v test_banco test_limite
 
 ### Prima della consegna
 
-Calcola il tempo trascorso sui primi cinque arrivi prima di usare `--ora`. Salva una copia personale di **primo-turno.md** fuori dalla cartella estratta (o del gruppo), compila tutte e sette le voci e conserva sul PC i file della cartella `misure`.
+Calcola il tempo trascorso sui primi cinque arrivi prima di usare `--ora`. Salva una copia personale di **primo-turno.md** fuori dalla cartella estratta (es. `PC07-primo-turno.md`), compila tutte e sette le voci, caricala nella [cartella Google Drive del corso](https://drive.google.com/drive/folders/1IlPJG0kiuEYAJv83W3JGE1YtFRrNaQP6?usp=sharing) e conserva sul PC i file della cartella `misure`.
 
 # Il messaggio più recente
 

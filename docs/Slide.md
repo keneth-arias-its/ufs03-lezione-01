@@ -1,6 +1,6 @@
 # UFS 03 · Lezione 01
 
-Trascrizione delle 41 slide per la classe. Le tabelle seguono l’ordine delle slide e i comandi si possono copiare. [Apri le slide in PDF](Slide.pdf).
+Trascrizione delle 43 slide per la classe. Le tabelle seguono l’ordine delle slide e i comandi si possono copiare. [Apri le slide in PDF](Slide.pdf).
 
 ## 01 · DevOps, IoT e Digital Thread
 
@@ -433,7 +433,7 @@ Hot take: l’inferenza ML in turno sta su Edge o in Cloud? Motiva su latenza, o
 
 ## 40 · GG! Consegna finale del tuo primo turno
 
-Salva la tua copia personale di primo-turno.md fuori dallo ZIP (tutte e 7 le voci compilate, zero copiaincolla alla cieca).
+Salva la tua copia di primo-turno.md (es. PC07-primo-turno.md) e caricala nella cartella Google Drive del corso (link nel README e su questa slide).
 
 - Cartella di avvio, differenza fra file e processo e ruolo del nodo Edge.
 - PID, risposte di /health, /info, /heath, prova porta 8766 e arresto con Ctrl+C.
@@ -451,3 +451,26 @@ Scrivi la domanda killer per il capoturno di L2, e prima di uscire fai Ctrl+C su
 | Prossimi step | L2: intervista al capoturno e requisiti R01–R03. Poi Git (L3), broker MQTT (L4), Docker/CI (L5), Digital Twin/Thread (L6–L7), ML (L8–L9). | Conserva primo-turno.md e la domanda killer per aprire la Lezione 2! |
 
 GG su tutta la linea! Oggi hai acceso il tuo primo nodo Edge: dalla Lezione 2 si costruisce il prototipo M01 completo.
+
+## 42 · Se eri assente: guida e fix su Windows
+
+| Se ti blocchi a casa | Causa probabile (Windows) | Come risolvere al volo |
+| --- | --- | --- |
+| PowerShell blocca .ps1 | File scaricato da internet / ExecutionPolicy | Clic destro sullo ZIP → Proprietà → Annulla blocco, oppure salta a python --version. |
+| python non trovato | Manca PATH o apre Microsoft Store | Usa py -3; se manca, installa Python 3.11+ da python.org spuntando Add to PATH. |
+| FileNotFoundError | Terminale nella cartella sbagliata | Controlla con pwd e ls, poi entra nel progetto con cd M01. |
+| WinError 10048 | Porta 8765 già occupata da un altro terminale | Chiudi la vecchia finestra o termina python.exe in Gestione attività. |
+
+Recupero da casa (~60 min): segui Recupero-Assenti.md nel repo (con autoverifica a spoiler) e carica primo-turno.md nella cartella Google Drive!
+
+## 43 · Glossario lampo L1 (tutti i termini in 1 slide)
+
+| Termini chiave | Cosa significano in breve | Dove li hai visti oggi |
+| --- | --- | --- |
+| PID · Loopback | ID processo attivo · 127.0.0.1 (solo tuo PC) | Gestione attività e URL locale di servizio.py. |
+| Liveness · Freschezza | Server vivo (200) vs tempo trascorso dal dato | /health 200 non dimostra che M01 sia aggiornato. |
+| 12-Factor · Clock skew | Config esterna (config.json) · ritardo < 0 | Cambio porta 8766 senza codice; -1 s rifiutato in banco.py. |
+| JSONL · Store-and-forward | 1 oggetto JSON per riga · buffer su disco | File misure/*.jsonl con flush() e dati/eventi.jsonl. |
+| OT · Edge · Cloud | Bordo macchina · fabbrica offline · remoto | Matrice finale L1 + HTTP (API) vs MQTT (flussi da L4). |
+
+Ripasso rapido di UFS03-Parte1 prima di L2: 06 Industrial IIoT (pp. 5, 44, 56) e 09 Big Data (pp. 16–22, 35–36).

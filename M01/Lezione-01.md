@@ -76,8 +76,8 @@ python avvio.py --ora
 python servizio.py
 ```
 
-In squadra (slide 33) colloca le funzioni di M01 tra **Campo (OT)**, **Edge (fabbrica)** e **Cloud (remoto)** motivando latenza, continuità offline, protocollo (HTTP vs MQTT) e costi.
+In squadra (slide 39) colloca le funzioni di M01 tra **Campo (OT)**, **Edge (fabbrica)** e **Cloud (remoto)** motivando latenza, continuità offline, protocollo (HTTP vs MQTT) e costi.
 
 ### Una sola consegna individuale, senza voto
 
-Salva una copia personale di **primo-turno.md** fuori dalla cartella estratta (o del gruppo) e compila tutte e sette le voci (inclusa la prova sulla porta `8766`, i 4 casi di `banco.py` e una scelta motivata della matrice OT · Edge · Cloud).
+Salva una copia personale di **primo-turno.md** fuori dalla cartella estratta (es. `PC07-primo-turno.md`), compila tutte e sette le voci (inclusa la prova sulla porta `8766`, i 4 casi di `banco.py` e una scelta motivata della matrice OT · Edge · Cloud) e caricala nella [cartella Google Drive delle consegne](https://drive.google.com/drive/folders/1IlPJG0kiuEYAJv83W3JGE1YtFRrNaQP6?usp=sharing).
